@@ -7,6 +7,7 @@ so it passes through mask() first. The order matters:
   2. bank codes (IFSC)
   3. long numbers               (phones, accounts, payment references: 10 digits or more)
   4. names                      (people we know from the hand-over, then name-shaped text)
+  5. unknown capitalised words  (a word that no agreement uses is probably someone's name)
 
 An agreement number such as AGR-4169 has only four digits, so step 3 leaves it alone.
 The retriever needs it.
@@ -45,7 +46,25 @@ def names_from_handover(zip_path):
     return names
 
 
-def mask(text, names=()):
+EVERYDAY = set("""ask tell show explain compare hi hello hey dear thanks sorry kindly urgent asap cap english hindi
+ indian kya kab kaise kaun kitna kitne agar hum doesn isn aren don didn won hasn haven wasn couldn shouldn""".split())
+
+
+def words_of_agreements(opening=400):
+    """Words we know are not people: used in small letters in an agreement, or in its opening.
+
+    The opening names the two companies. The people who signed come at the end, so they stay unknown.
+    """
+    from src.ingest import CLEAN
+
+    known = set()
+    for path in CLEAN.glob("doc_*.txt"):
+        found = re.findall(r"[A-Za-z]+", path.read_text(encoding="utf-8"))
+        known.update(w.lower() for n, w in enumerate(found) if w.islower() or n < opening)
+    return known | EVERYDAY if known else known
+
+
+def mask(text, names=(), known_words=None):
     """Return the text with personal data replaced by labels such as [PERSON]."""
     text = EMAIL.sub("[EMAIL]", text)
     text = IFSC.sub("[BANK_CODE]", text)
@@ -60,4 +79,8 @@ def mask(text, names=()):
         text = re.sub(rf"\b{re.escape(part)}\b", "[PERSON]", text)
 
     text = TITLED.sub("[PERSON]", text)
-    return HONORIFIC.sub("[PERSON]", text)
+    text = HONORIFIC.sub("[PERSON]", text)
+    if known_words:
+        text = re.sub(r"\b[A-Z][a-z]{2,}\b",
+                      lambda m: m.group() if m.group().lower() in known_words else "[PERSON]", text)
+    return re.sub(r"\[PERSON\](?: \[PERSON\])+", "[PERSON]", text)

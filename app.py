@@ -24,13 +24,11 @@ load_dotenv()
 HAS_KEY = bool((os.getenv("API_KEY") or os.getenv("OPENROUTER_API_KEY")) and os.getenv("MODEL"))
 
 
-def make_flow():
-    from src.flow import HANDOVER, build_flow
-    from src.mask import names_from_handover
-    return build_flow(search, read_file, names_from_handover(HANDOVER))
-
-
-FLOW = make_flow() if HAS_KEY else None
+if HAS_KEY:
+    from src.flow import ready_flow
+    FLOW = ready_flow()
+else:
+    FLOW = None
 
 
 def parties(file):
@@ -54,23 +52,24 @@ def ask(agreement, question):
     if FLOW:
         s = FLOW.invoke({"question": question, "agreement_id": agreement})
         file, route, words, cites = s["file"], s["route"], s["answer"], s["citations"]
-        steps = [("Masked", s["safe_question"]),
-                 ("Searched", f"{file or 'no file'}, {len(search(s['safe_question'], agreement)[1])} passages read")]
+        steps = [("Masked", s["safe_question"])]
+        if file:
+            steps.append(("Read", f"{s['seen']} passages of {file}"))
+            steps.append(("Judged", "a passage settles it" if s["tries"] else "no passage settles it"))
         if s["tries"]:
-            steps += [("Judged", "a passage settles it"),
-                      ("Checked", f"{len(cites)} quote(s) found in the file, try {s['tries']} of 2")]
-        elif file:
-            steps.append(("Judged", "no passage settles it"))
+            steps.append(("Checked", f"{len(cites)} quote(s) found in the file, try {s['tries']} of 2"))
     else:
         file = file_of(agreement)
         r = thin_answer(question, file, "clause", True, True)
         route, words, cites = r["route"], r["answer"], r["citations"]
         steps = [("Baseline", "no model: search, then the best sentence")]
 
+    # On a decline, offer the closest passage so that a person can check with one look.
+    near = search(question, agreement)[1][:1] if route == "decline" and file else []
     text = read_file(file)
     marks = [place for place in (locate(c["quote"], text) for c in cites) if place]
     return {"route": route, "answer": words, "file": file, "text": text, "marks": sorted(marks),
-            "quotes": [c["quote"] for c in cites], "steps": steps}
+            "quotes": [c["quote"] for c in cites], "near": near[0] if near else "", "steps": steps}
 
 
 class Handler(BaseHTTPRequestHandler):

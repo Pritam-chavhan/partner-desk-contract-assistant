@@ -42,7 +42,7 @@ The one real clause it declined is G48: what Dynamex pays if deliveries keep fai
 
 ## 5. What we chose, and why
 
-Decline in four cases: no readable file, no passage, the judge finds no clause, or no quote passes the check. Each gives its own reason.
+Decline in three cases: no readable file, no clause after reading every passage, or no quote that passes the check. Each gives its own reason. The words say what we did ("I read all 23 passages and found no clause"), not that no clause exists. If our file stops before its end, the answer says so. The page also offers the closest passage for a person to check.
 
 ## 6. What we gave up, and what would change our mind
 

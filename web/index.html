@@ -28,6 +28,8 @@ button{font:inherit;cursor:pointer;border-radius:6px}
 #result p{margin:0 0 14px;max-width:52ch}
 #steps{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14.5px}
 #steps dt{color:var(--soft)}#steps dd{margin:0;overflow-wrap:anywhere}
+#near{margin-top:18px;font-size:14.5px}#near summary{cursor:pointer;color:var(--green);text-underline-offset:3px;text-decoration:underline}
+#near blockquote{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--line);font:15px/1.6 Charter,"Bitstream Charter",Georgia,serif}
 .file{background:var(--paper);border-left:1px solid var(--line);height:100vh;position:sticky;top:0;display:flex;flex-direction:column}
 .file header{padding:15px 48px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--soft);display:flex;justify-content:space-between;gap:16px}
 #text{overflow:auto;padding:34px 48px 60vh;white-space:pre-wrap;font:16.5px/1.65 Charter,"Bitstream Charter",Georgia,serif;margin:0;flex:1}
@@ -49,7 +51,8 @@ button{font:inherit;cursor:pointer;border-radius:6px}
       <p style="margin:14px 0 0"><button id="go">Find the clause</button></p>
     </form>
     <div class="tries"><label style="margin:0">Or try one of these</label></div>
-    <div id="result" hidden aria-live="polite"><h2></h2><p></p><dl id="steps"></dl></div>
+    <div id="result" hidden aria-live="polite"><h2></h2><p></p><dl id="steps"></dl>
+      <details id="near" hidden><summary>Check it yourself: the closest passage</summary><blockquote></blockquote></details></div>
   </section>
   <section class="file" aria-label="The agreement">
     <header><span id="name">No agreement open</span><span id="engine"></span></header>
@@ -89,15 +92,16 @@ $("form").onsubmit = async e => {
 
 function show(d) {
   const box = $("result"), [title, words] = [box.querySelector("h2"), box.querySelector("p")];
-  box.hidden = false; $("steps").replaceChildren();
+  box.hidden = false; $("steps").replaceChildren(); $("near").hidden = true;
   box.className = d.route === "answer" ? "" : "decline";
   if (d.error) { title.textContent = "Something went wrong"; words.textContent = d.error; return; }
-  title.textContent = d.route === "answer" ? "The clause is there" : "No clause, so no answer";
+  title.textContent = d.route === "answer" ? "The clause is there" : "No clause found";
   words.textContent = d.answer;
   for (const [step, what] of d.steps) {
     const dt = document.createElement("dt"), dd = document.createElement("dd");
     dt.textContent = step; dd.textContent = what; $("steps").append(dt, dd);
   }
+  if (d.near) { $("near").hidden = false; $("near").open = false; $("near").querySelector("blockquote").textContent = d.near; }
   $("name").textContent = d.file || "No readable file";
   document.querySelector(".file").classList.toggle("none", d.route !== "answer");
   const text = $("text"); text.replaceChildren();

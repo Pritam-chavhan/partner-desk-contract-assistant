@@ -37,11 +37,9 @@ def run(*command):
 def show_answer(agreement, question):
     load_dotenv()
     if (os.getenv("API_KEY") or os.getenv("OPENROUTER_API_KEY")) and os.getenv("MODEL"):
-        from src.flow import HANDOVER, answer_question, build_flow
-        from src.mask import names_from_handover
-        from src.retrieve import search
+        from src.flow import answer_question, ready_flow
         by = "the full flow"
-        r = answer_question(build_flow(search, read_file, names_from_handover(HANDOVER)), "DEMO", question, agreement)
+        r = answer_question(ready_flow(), "DEMO", question, agreement)
     else:
         by = "the no-model pipeline (no key in .env)"
         r = thin_answer(question, file_of(agreement), "clause", True, True)

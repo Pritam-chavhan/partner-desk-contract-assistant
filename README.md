@@ -1,6 +1,6 @@
 # Partner Desk Contract Assistant
 
-**Ask about a partner agreement. Get the clause, word for word, or a plain "there is no clause on this".**
+**Ask about a partner agreement. Get the clause, word for word, or a plain "I found none".**
 
 A partner agreement renewed itself for another year because someone opened the file 11 days too late. The Partner Desk holds 41 agreements, each drafted by a different law firm, and the answer to "can we leave, and by when?" sits in a different place in every one. This assistant finds it, proves it, and says no when there is nothing to find.
 
@@ -17,7 +17,8 @@ Answer  "Either Party may terminate this Agreement, without cause,
 Desk    Does the mPhase agreement stop either side
         from selling competing products?
 
-Decline The agreement I was given has no clause on this point.
+Decline I read all 12 passages of doc_1035.txt
+        and found no clause on this point.
 ```
 
 ![The demo page: a question on the left, the clause marked in the agreement on the right](docs/demo.png)
@@ -30,7 +31,9 @@ graph TD
     M --> S[Search one<br/>agreement]
     S --> J{Does a passage<br/>settle it?}
     J -->|yes| D[Draft with<br/>quotes]
-    J -->|no| N([Decline])
+    J -->|not yet| R[Read the rest of<br/>the agreement]
+    R --> J
+    J -->|no, all read| N([Decline])
     D --> C{Is every quote<br/>in the file?}
     C -->|yes| A([Answer + clause])
     C -->|no, try once more| D
@@ -40,8 +43,8 @@ graph TD
 Three ideas carry the design:
 
 1. **The model never marks its own work.** Plain code looks for every quoted word, in order, in the agreement. If it is not there, the answer does not leave.
-2. **Saying no is a result.** Declining has its own path and its own reason. A missed clause costs the desk time. An invented one costs trust.
-3. **One agreement at a time.** The agreement number opens one file, so a clause from another partner can never be quoted.
+2. **Saying no is a result.** Before it says no, the assistant reads the whole agreement. It says what it read, and offers the closest passage to check. A missed clause costs the desk time. An invented one costs trust.
+3. **One agreement at a time.** The agreement number opens one file, and only that file is searched. The number comes from a register with mistakes in it, so a file is used only when both parties are named in it.
 
 ## Where we stand
 
@@ -57,9 +60,9 @@ On our own 52 practice questions, before two of us labelled them:
 | System | Right clause | False clause |
 |---|---|---|
 | Thin pipeline | 11 of 34 | 18 of 18 |
-| Flow | 33 of 34 | 0 of 18 |
+| Flow, first version | 33 of 34 | 0 of 18 |
 
-The practice questions are ours, so expect the official numbers to be lower. Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
+The practice questions are ours, so expect the official numbers to be lower. The flow has changed since that run: it now reads the whole agreement before it declines. Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
 ## Run it
 
@@ -109,10 +112,11 @@ Agreement text is public, so it may be sent. Questions are masked first. Names, 
 
 ## What we would not ship yet
 
-- **Wording outside our topic list.** Search knows how contracts phrase 21 topics. A question on anything else relies on plain keywords and more passages.
+- **Wording outside our topic list.** Search knows how contracts phrase 21 topics. On 15 fresh questions the list did not help, and four clauses were outside the first ten passages. The second look is there for these.
 - **Everyday words for failure.** Asked what a partner pays "if its deliveries keep failing", the flow declined, although the agreement has a clause on performance penalties.
 - **Two partners in one question.** The assistant answers for one agreement at a time.
-- **Names we have never seen.** Masking knows the people in the hand-over. A new name with no title, such as "ask Kiran", would pass.
+- **Names in small letters.** "Ask Kiran" is hidden. "ask kiran" would pass.
+- **Files we only have in part.** `doc_4857.txt` stops in mid-sentence. We say so when we find nothing in it.
 
 ## Credits
 

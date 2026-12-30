@@ -19,6 +19,7 @@ Counsel will not sign off if one name or phone number of the desk leaves our cod
 |---|---|
 | Patterns only | Finds e-mails and numbers, misses names |
 | Patterns, then known names, then name-shaped text | Uses the names in the hand-over; misses new names without a title |
+| All of that, then hide capitalised words that no agreement uses | Catches new names; may hide a product name or a misspelt party |
 | A named-entity model as well | Finds more names, but also hides party names that the search needs |
 
 ## 3. What we read
@@ -30,15 +31,17 @@ Counsel will not sign off if one name or phone number of the desk leaves our cod
 
 ## 4. What we tested ourselves
 
-The client's checker on the 8 mails: 7 e-mails, 11 numbers and 7 names before; 0 after. On the register and ledger text: 4, 348 and 4 before; 0 after.
+The client's checker on the 8 mails: 7 e-mails, 11 numbers and 7 names before; 0 after. On the register and ledger text: 4, 348 and 4 before; 0 after. The list of names comes from the same hand-over, so this test flatters us.
+
+A harder test: 30 common first names that are not in the hand-over, each in "<name> asked if the Purolator agreement renews". Without the last step, 0 of 30 were hidden. With it, 30 of 30. It changed none of our 73 questions, so party names survive.
 
 ## 5. What we chose, and why
 
-E-mails, bank codes, numbers of ten digits or more, then names. E-mails go first because they contain names. An agreement number has four digits, so it survives.
+E-mails, bank codes, numbers of ten digits or more, names we know, then capitalised words that no agreement uses. E-mails go first because they contain names. An agreement number has four digits, so it survives.
 
 ## 6. What we gave up, and what would change our mind
 
-It misses a new person with no title, a known name in small letters, and numbers under ten digits. If such a case appears in a real mail, we would add a named-entity step with a list of party names to keep.
+It misses a new name in small letters ("ask deepika"), a name that is also a word ("Mark"), and numbers under ten digits. It may hide a product name or a misspelt party, and the agreement number still finds the right file. If names get through in real mails, we would add a named-entity step.
 
 ## 7. Who
 
@@ -53,4 +56,4 @@ It misses a new person with no title, a known name in small letters, and numbers
 
 *A draft to start from. Say it aloud, then rewrite it the way you talk.*
 
-Masking runs before any model call, in a fixed order: e-mails, bank codes, long numbers, then names. E-mails go first because a name hides inside them. On the eight real mails the client's checker found 25 pieces of personal data before masking and none after. It is not perfect. A new name with no title, like "ask Kiran", would pass. We say that openly, and the call log lets anyone check.
+Masking runs before any model call, in a fixed order: e-mails, bank codes, long numbers, then names. E-mails go first because a name hides inside them. The client's checker found 25 pieces of personal data in the eight real mails before masking, and none after. But we had built the list of names from those same mails, so that test was too kind. So we tried 30 first names it had never seen. It missed all 30. Now a capitalised word that no agreement uses is hidden too, and it catches all 30. It still misses a name in small letters, and a name that is also a word, like Mark.

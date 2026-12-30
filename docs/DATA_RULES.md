@@ -12,17 +12,18 @@ Counsel's rule: names, phone numbers and bank details of the desk's people and i
 
 ## How we detect it
 
-In this order: e-mail and UPI addresses, bank codes, long numbers, names.
+In this order: e-mail and UPI addresses, bank codes, long numbers, names we know, words we do not know.
 
 - **Long numbers.** Any run of 10 digits or more is hidden, with or without spaces and hyphens. We do not need to tell a phone from a payment reference, because neither may leave. An agreement number has four digits, so it stays.
 - **Names.** We collect known names from the mails and the people columns of the hand-over, and hide the full name in any case. A first name or surname alone is hidden when it starts with a capital. Then we hide name-shaped text such as "Mr Shah" or "Kiran bhai".
+- **Words we do not know.** A capitalised word that no agreement uses is probably a person, so it is hidden. Party names stand in the opening of each agreement, so they stay. The people who signed stand at the end, so they are hidden.
 
 **What it would miss**
 
-- A new person who is not in the hand-over and has no title, for example "ask Kiran".
-- A known first name written alone in small letters.
+- A first name alone in small letters, for example "ask deepika".
+- A new name that is also an ordinary word, for example "Mark".
 - A number shorter than 10 digits, such as a landline without its area code.
-- An ordinary word that is also a known first name is hidden by mistake. This is the safe side to be wrong on.
+- By mistake it may also hide a word that is a known first name, a product name or a misspelt party. This is the safe side to be wrong on.
 
 ## How we prove it
 
@@ -36,6 +37,8 @@ Check made on 30 December 2026, before any model call, with the client's own che
 | 8 mails, after `mask()` | 0 | 0 | 0 |
 | Register and ledger, as they arrived | 4 | 348 | 4 |
 | Register and ledger, after `mask()` | 0 | 0 | 0 |
+
+We learn names from this same hand-over, so the zeros prove less than they seem to. A second test used 30 common first names that are not in it, such as "Kavya asked if the Purolator agreement renews". The first version hid 0 of 30, this one 30 of 30, and it changed none of our 73 questions.
 
 A trial of 85 calls on 30 December also passed: 0 e-mails, 0 numbers, 0 names.
 

@@ -69,6 +69,32 @@ def test_no_clause_no_passage_or_broken_reply_declines():
     assert run(["not an object"])[0]["route"] == "decline"
 
 
+def test_it_reads_the_rest_before_it_says_no():
+    pages = [f"passage {n}" for n in range(1, 24)]
+    end, sent = run([{"settles": False}, {"settles": False}], passages=pages)
+    assert end["route"] == "decline" and "all 23 passages" in end["answer"]
+    assert "passage 10" in sent[0][1] and "passage 11" not in sent[0][1] and "passage 23" in sent[1][1]
+
+
+def test_a_clause_found_in_the_second_look_is_answered():
+    pages = [f"passage {n}" for n in range(1, 12)] + [CONTRACT]
+    end, _ = run([{"settles": False}, {"settles": True, "passages": [2]}, {"answer": "Yearly.", "quotes": [GOOD]}],
+                 passages=pages)
+    assert end["route"] == "answer"
+
+
+def test_a_cut_off_file_is_named_in_the_decline():
+    flow = build_flow(lambda q, a: ("doc_1.txt", ["x"]), lambda f: "x", (),
+                      lambda *a: '{"settles": false}', cut_off=lambda f: True)
+    assert "stops before its end" in flow.invoke({"question": "Any law?", "agreement_id": "AGR-1"})["answer"]
+
+
+def test_a_name_nobody_told_us_about_is_hidden():
+    known = {"can", "purolator", "ask", "about", "the", "renewal"}
+    assert mask("Can Purolator renew? Ask Kiran about the renewal", (), known) == \
+        "Can Purolator renew? Ask [PERSON] about the renewal"
+
+
 def test_the_model_never_sees_the_name():
     _, sent = run([{"settles": False}], question="Asha Rao asks: does AGR-4169 renew?")
     assert "Asha" not in sent[0][1] and "[PERSON]" in sent[0][1]
