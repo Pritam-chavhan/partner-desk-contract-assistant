@@ -5,7 +5,8 @@
 A partner agreement renewed itself for another year because someone opened the file 11 days too late. The Partner Desk holds 41 agreements, each drafted by a different law firm, and the answer to "can we leave, and by when?" sits in a different place in every one. This assistant finds it, proves it, and says no when there is nothing to find.
 
 ```
-Desk    Can we walk away from the Purolator agreement without giving a reason?
+Desk    Can we walk away from the Purolator agreement
+        without giving a reason?
 
 Answer  "Either Party may terminate this Agreement, without cause,
         by giving two (2) years written notice"
@@ -13,7 +14,8 @@ Answer  "Either Party may terminate this Agreement, without cause,
 ```
 
 ```
-Desk    Does the mPhase agreement stop either side from selling competing products?
+Desk    Does the mPhase agreement stop either side
+        from selling competing products?
 
 Decline The agreement I was given has no clause on this point.
 ```
@@ -21,7 +23,7 @@ Decline The agreement I was given has no clause on this point.
 ## How it works
 
 ```mermaid
-graph LR
+graph TD
     Q([Question]) --> M[Hide names,<br/>phones, accounts]
     M --> S[Search one<br/>agreement]
     S --> J{Does a passage<br/>settle it?}
