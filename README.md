@@ -1,0 +1,1 @@
+# partner-desk-contract-assistant
