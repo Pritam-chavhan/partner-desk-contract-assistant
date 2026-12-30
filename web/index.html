@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Partner Desk: ask an agreement</title>
+<style>
+:root{--ink:#14231d;--soft:#5a6b62;--line:#cfd8d1;--desk:#e6ece7;--paper:#fff;--green:#14573f;--mark:#d8f16a;--stop:#8f2f1d;--stoppaper:#f8ebe7}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{display:grid;grid-template-columns:minmax(340px,5fr) 7fr;min-height:100vh}
+.ask{padding:44px 40px;display:flex;flex-direction:column;gap:24px}
+h1{font-size:34px;line-height:1.25;letter-spacing:-.02em;margin:0;max-width:14ch}
+h1 mark{color:inherit;background:linear-gradient(transparent 14%,var(--mark) 14% 92%,transparent 92%);padding:0 .12em}
+label{display:block;font-size:14px;color:var(--soft);margin-bottom:6px}
+select,textarea{width:100%;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:11px 12px}
+textarea{min-height:88px;resize:vertical}
+button{font:inherit;cursor:pointer;border-radius:6px}
+#go{background:var(--green);color:#fff;border:0;padding:12px 22px;font-weight:600}
+#go:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.tries{display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tries button{background:none;border:0;padding:2px 0;color:var(--green);text-align:left;text-decoration:underline;text-underline-offset:3px}
+#result{border-top:2px solid var(--ink);padding-top:20px}
+#result h2{margin:0 0 8px;font-size:23px;line-height:1.25}
+#result.decline h2{color:var(--stop)}
+#result p{margin:0 0 14px;max-width:52ch}
+#steps{margin:0;display:grid;grid-template-columns:auto 1fr;gap:5px 16px;font-size:14.5px}
+#steps dt{color:var(--soft)}#steps dd{margin:0;overflow-wrap:anywhere}
+#near{margin-top:18px;font-size:14.5px}#near summary{cursor:pointer;color:var(--green);text-underline-offset:3px;text-decoration:underline}
+#near blockquote{margin:12px 0 0;padding-left:14px;border-left:2px solid var(--line);font:15px/1.6 Charter,"Bitstream Charter",Georgia,serif}
+.file{background:var(--paper);border-left:1px solid var(--line);height:100vh;position:sticky;top:0;display:flex;flex-direction:column}
+.file header{padding:15px 48px;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--soft);display:flex;justify-content:space-between;gap:16px}
+#text{overflow:auto;padding:34px 48px 60vh;white-space:pre-wrap;font:16.5px/1.65 Charter,"Bitstream Charter",Georgia,serif;margin:0;flex:1}
+#text mark{background:var(--mark);color:inherit;padding:.12em 0;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.file.none{background:var(--stoppaper)}
+.empty{color:var(--soft);max-width:44ch}
+@media(max-width:900px){main{grid-template-columns:1fr}.ask{padding:28px 20px}.file{height:80vh;position:static;border-left:0;border-top:1px solid var(--line)}.file header{padding:14px 20px}#text{padding:22px 20px 40vh}}
+</style>
+</head>
+<body>
+<main>
+  <section class="ask">
+    <h1>Ask the agreement. See the <mark>clause</mark>.</h1>
+    <form id="form">
+      <label for="agreement">Agreement</label>
+      <select id="agreement"></select>
+      <label for="question" style="margin-top:16px">Question, in your own words</label>
+      <textarea id="question" required></textarea>
+      <p style="margin:14px 0 0"><button id="go">Find the clause</button></p>
+    </form>
+    <div class="tries"><label style="margin:0">Or try one of these</label></div>
+    <div id="result" hidden aria-live="polite"><h2></h2><p></p><dl id="steps"></dl>
+      <details id="near" hidden><summary>Check it yourself: the closest passage</summary><blockquote></blockquote></details></div>
+  </section>
+  <section class="file" aria-label="The agreement">
+    <header><span id="name">No agreement open</span><span id="engine"></span></header>
+    <div id="text" tabindex="0"><p class="empty">The agreement opens here. When there is a clause, it is marked in the text. When there is none, nothing is marked.</p></div>
+  </section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+const samples = [
+  ["AGR-3503", "Can we walk away from this agreement without giving a reason?"],
+  ["AGR-8255", "Does this agreement stop either side from selling competing products?"],
+  ["AGR-4169", "What renewal follows after the first term ends?"],
+];
+
+fetch("/agreements").then(r => r.json()).then(d => {
+  $("engine").textContent = d.full_flow ? "Full flow" : "Baseline, no model";
+  for (const a of d.agreements) $("agreement").add(new Option(a.id + "  " + a.starts, a.id));
+  $("agreement").value = samples[0][0];
+});
+for (const [id, question] of samples) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = id + ": " + question;
+  b.onclick = () => { $("agreement").value = id; $("question").value = question; $("form").requestSubmit(); };
+  document.querySelector(".tries").append(b);
+}
+
+$("form").onsubmit = async e => {
+  e.preventDefault();
+  $("go").disabled = true; $("go").textContent = "Reading the agreement";
+  try {
+    const r = await fetch("/ask", {method: "POST", headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({agreement: $("agreement").value, question: $("question").value})});
+    show(await r.json());
+  } catch { show({error: "The page lost its connection. Is app.py still running?"}); }
+  $("go").disabled = false; $("go").textContent = "Find the clause";
+};
+
+function show(d) {
+  const box = $("result"), [title, words] = [box.querySelector("h2"), box.querySelector("p")];
+  box.hidden = false; $("steps").replaceChildren(); $("near").hidden = true;
+  box.className = d.route === "answer" ? "" : "decline";
+  if (d.error) { title.textContent = "Something went wrong"; words.textContent = d.error; return; }
+  title.textContent = d.route === "answer" ? "The clause is there" : "No clause found";
+  words.textContent = d.answer;
+  for (const [step, what] of d.steps) {
+    const dt = document.createElement("dt"), dd = document.createElement("dd");
+    dt.textContent = step; dd.textContent = what; $("steps").append(dt, dd);
+  }
+  if (d.near) { $("near").hidden = false; $("near").open = false; $("near").querySelector("blockquote").textContent = d.near; }
+  $("name").textContent = d.file || "No readable file";
+  document.querySelector(".file").classList.toggle("none", d.route !== "answer");
+  const text = $("text"); text.replaceChildren();
+  let at = 0;
+  for (const [start, end] of d.marks) {          // plain text in, so nothing in a file can act on the page
+    if (start < at) continue;
+    text.append(d.text.slice(at, start));
+    const m = document.createElement("mark"); m.textContent = d.text.slice(start, end); text.append(m);
+    at = end;
+  }
+  text.append(d.text.slice(at));
+  const first = text.querySelector("mark");
+  text.scrollTop = first ? first.offsetTop - text.offsetTop - 180 : 0;
+}
+</script>
+</body>
+</html>
