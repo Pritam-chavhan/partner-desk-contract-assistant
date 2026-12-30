@@ -31,7 +31,7 @@ The desk's first term is that every quote is in the file. A model cannot be the 
 
 ## 4. What we tested ourselves
 
-Tests show that a quote with "two (2)" in place of "one (1)" is refused, and that the flow stops after two drafts. In the trial with gemini-3.5-flash-lite, all 33 drafts passed the check at the first try, so the second try was never needed.
+Tests show that a quote with "two (2)" in place of "one (1)" is refused, and that the flow stops after two drafts. In the trial with gemini-3.5-flash-lite, all 47 drafts passed the check at the first try, so the second try was never needed.
 
 ## 5. What we chose, and why
 
@@ -54,4 +54,4 @@ A few good answers are declined. The second try has not earned its place yet. We
 
 *A draft to start from. Say it aloud, then rewrite it the way you talk.*
 
-The model does not mark its own homework. Plain code takes each quote and looks for every word, in order, in the agreement. One changed word and it fails. A failed quote gets one more try, then we decline. In our trial all 33 quotes passed first time, so the second try has not earned its place yet. We keep it for weaker models, and it costs nothing when it is not used.
+The model does not mark its own homework. Plain code takes each quote and looks for every word, in order, in the agreement. One changed word and it fails. A failed quote gets one more try, then we decline. In our trial all 47 quoted answers passed first time, so the second try has not earned its place yet. We keep it for weaker models, and it costs nothing when it is not used.

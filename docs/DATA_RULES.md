@@ -40,7 +40,7 @@ Check made on 30 December 2026, before any model call, with the client's own che
 
 We learn names from this same hand-over, so the zeros prove less than they seem to. A second test used 30 common first names that are not in it, such as "Kavya asked if the Purolator agreement renews". The first version hid 0 of 30, this one 30 of 30, and it changed none of our 73 questions.
 
-A trial of 85 calls on 30 December also passed: 0 e-mails, 0 numbers, 0 names.
+The 234 calls of our two scored trials on 30 December also passed: 0 e-mails, 0 numbers, 0 names.
 
 **The free service we tested with may use what it receives for training.** We send it only public agreement text and masked questions. For real desk agreements we would need signed terms, or a model on our own machines.
 

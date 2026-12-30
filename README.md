@@ -60,9 +60,13 @@ On our own 52 practice questions, before two of us labelled them:
 | System | Right clause | False clause |
 |---|---|---|
 | Thin pipeline | 11 of 34 | 18 of 18 |
-| Flow, first version | 33 of 34 | 0 of 18 |
+| Flow | 33 of 34 | 0 of 18 |
 
-The practice questions are ours, so expect the official numbers to be lower. The flow has changed since that run: it now reads the whole agreement before it declines. Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
+The practice questions are ours, so expect the official numbers to be lower.
+
+We did not trust that result, so we wrote 21 fresh questions after the search was finished. They were harder: the thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test is.
+
+Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
 ## Run it
 
@@ -113,7 +117,7 @@ Agreement text is public, so it may be sent. Questions are masked first. Names, 
 ## What we would not ship yet
 
 - **Wording outside our topic list.** Search knows how contracts phrase 21 topics. On 15 fresh questions the list did not help, and four clauses were outside the first ten passages. The second look is there for these.
-- **Everyday words for failure.** Asked what a partner pays "if its deliveries keep failing", the flow declined, although the agreement has a clause on performance penalties.
+- **Indirect questions.** Two of 49 clauses were missed with the text in front of the model. One question asked what a partner pays "if its deliveries keep failing", and the clause says "Monthly Performance Failures".
 - **Two partners in one question.** The assistant answers for one agreement at a time.
 - **Names in small letters.** "Ask Kiran" is hidden. "ask kiran" would pass.
 - **Files we only have in part.** `doc_4857.txt` stops in mid-sentence. We say so when we find nothing in it.

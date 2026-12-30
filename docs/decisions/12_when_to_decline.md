@@ -37,8 +37,9 @@ Measured on 30 December on our 52 draft questions (34 with a clause, 18 without)
 | Baseline, never declines | 18 of 18 | 0 of 34 |
 | Rule: a sentence must speak about the topic | 4 of 18 | 1 of 34 |
 | Flow with a judge | 0 of 18 | 1 of 34 |
+| The same flow on 21 fresh questions | 0 of 6 | 1 of 15 |
 
-The one real clause it declined is G48: what Dynamex pays if deliveries keep failing. The clause was in front of the judge, which did not connect "keep failing" with "Monthly Performance Failures".
+It lost two real clauses. G48 asks what Dynamex pays if deliveries "keep failing"; the clause says "Monthly Performance Failures". F04 asks when the loss becomes SUNWAI's; the clause says "title and risk of loss shall pass". Both clauses were in front of the judge, so this is its reading, not the search. The second look ran 29 times, saved 3 answers and never led to an invented clause.
 
 ## 5. What we chose, and why
 
@@ -61,4 +62,4 @@ We lose some answers that a person would find. If wrong declines pass 1 in 5 on 
 
 *A draft to start from. Say it aloud, then rewrite it the way you talk.*
 
-A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. We decline in four cases: no file, no passage, no clause, or a quote we cannot prove. In our trial that gave zero invented clauses out of 18, and one wrong no out of 34. I would take that trade again.
+A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our trial that gave no invented clause in 24 questions, and two wrong answers of no out of 49. I would take that trade again.
