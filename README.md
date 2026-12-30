@@ -1,62 +1,107 @@
-# <Product name>: exit and renewal answers for the Partner Desk
+# Partner Desk Contract Assistant
 
-<One paragraph, three sentences at most. Who asks, what the assistant returns, and what it refuses to do. Write it last, when you have the numbers.>
+**Ask about a partner agreement. Get the clause, word for word, or a plain "there is no clause on this".**
 
-Build 4, Cohort 2, IIT Gandhinagar PG Diploma in AI-ML and Agentic AI Engineering. Amul is named to make the scenario concrete; Amul did not supply this project or its data. The situation and every business figure are invented for teaching. The agreement texts come from CUAD v1 (The Atticus Project, CC BY 4.0).
+A partner agreement renewed itself for another year because someone opened the file 11 days too late. The Partner Desk holds 41 agreements, each drafted by a different law firm, and the answer to "can we leave, and by when?" sits in a different place in every one. This assistant finds it, proves it, and says no when there is nothing to find.
 
-## Where we stand against the client's terms
+```
+Desk    Can we walk away from the Purolator agreement without giving a reason?
 
-Frozen-test run at tag `v1-freeze`, commit `<hash>`, written by `client/accept.py test`. Copy the numbers from `results/final/*.json`; never type them from memory.
+Answer  "Either Party may terminate this Agreement, without cause,
+        by giving two (2) years written notice"
+        doc_2200.txt, clause 19.1
+```
 
-| System | Quotes found in the cited file, at least 98% | Right clause (of 60), at least 60% | False clause (of 40), at most 15% | Register contradictions found (of 14), at least 10 | Personal data in model calls, none |
+```
+Desk    Does the mPhase agreement stop either side from selling competing products?
+
+Decline The agreement I was given has no clause on this point.
+```
+
+## How it works
+
+```mermaid
+graph LR
+    Q([Question]) --> M[Hide names,<br/>phones, accounts]
+    M --> S[Search one<br/>agreement]
+    S --> J{Does a passage<br/>settle it?}
+    J -->|yes| D[Draft with<br/>quotes]
+    J -->|no| N([Decline])
+    D --> C{Is every quote<br/>in the file?}
+    C -->|yes| A([Answer + clause])
+    C -->|no, try once more| D
+    C -->|still no| N
+```
+
+Three ideas carry the design:
+
+1. **The model never marks its own work.** Plain code looks for every quoted word, in order, in the agreement. If it is not there, the answer does not leave.
+2. **Saying no is a result.** Declining has its own path and its own reason. A missed clause costs the desk time. An invented one costs trust.
+3. **One agreement at a time.** The agreement number opens one file, so a clause from another partner can never be quoted.
+
+## Where we stand
+
+The official test is run once, at the freeze. Until then this table stays empty on purpose.
+
+| System | Quotes found in the file<br/>(at least 98%) | Right clause<br/>(at least 36 of 60) | False clause<br/>(at most 6 of 40) | Register errors found<br/>(at least 10 of 14) | Personal data sent<br/>(none) |
 |---|---|---|---|---|---|
 | Thin pipeline | | | | | |
 | Final flow | | | | | |
 
-<One sentence: what you recommend the desk does next, and the single number that decides it.>
+Progress on our own questions is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
-## How to run it
+## Run it
 
-```
+```bash
 pip install -r requirements.txt
-python -m src.ingest                   # rebuild the clean corpus from the zip
-python -m src.register_check           # list register rows that contradict their agreement
-python -m src.flow --agreement AGR-4169 --ask "What renewal term follows the first term?"
-sh run_golden.sh flow                  # answer the golden set and score every system
-python -m pytest -q                    # the tests
+python -m src.ingest               # rebuild the clean agreements from the zip
+python -m src.register_check       # list register rows that contradict their agreement
+python demo.py                     # the six demo steps, one by one
+python -m pytest -q                # the tests
 ```
 
-There is no index to build: an agreement is cut and searched when the question arrives, inside one file.
-`src/thin.py` and the first four systems need no key. The flow needs `OPENROUTER_API_KEY` and `MODEL` in `.env`.
+Ask your own question:
 
-<State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>
+```bash
+python -m src.flow --agreement AGR-4169 --ask "What renewal term follows the first term?"
+```
 
-## Context
+The flow needs an OpenRouter key and a model name in `.env` (copy `.env.example`). The baseline in `src/thin.py` needs neither.
 
-<Your context diagram: the people who use the assistant, the systems around it and the trust boundary, with one sentence on what may cross it.>
+## What is where
 
-## The flow
+| Path | What it does | Owner |
+|---|---|---|
+| `src/ingest.py` | Opens the desk's zip, repairs the files, leaves out copies and drafts | Om |
+| `src/register_check.py` | Compares the hand-typed register with the agreements | Om |
+| `src/retrieve.py`, `src/thin.py` | Cuts, searches and quotes. Our baseline | Adwin |
+| `golden/`, `run_golden.sh` | Our own test questions and how we score | Rishabh |
+| `src/flow.py`, `src/verify.py`, `src/mask.py` | The flow, the quote check and the masking | Pritam |
+| `docs/decisions/` | Twelve choices: the options, the evidence and the cost | All |
+
+## What crosses the line
 
 ```mermaid
-graph TD
-    start([Question from the desk]) --> mask[mask: hide personal data]
-    mask --> search[search: find passages in the agreement]
-    search -->|passages| judge[judge: does a passage settle it?]
-    search -->|none| decline[decline, with the reason]
-    judge -->|yes| draft[draft: answer with quotes]
-    judge -->|no| decline
-    draft --> check[check: is each quote in the file?]
-    check -->|all found| answer[answer, clause and file]
-    check -->|not found, first try| draft
-    check -->|not found, second try| decline
+graph LR
+    subgraph desk [Inside the desk]
+        U[Analyst, managers,<br/>legal counsel] --> X[Assistant]
+        X --> F[(Agreements)]
+        X --> R[(Register)]
+    end
+    X -->|agreement text,<br/>masked question| L[Hosted model]
+    L -->|draft answer| X
 ```
 
-The flow is in `src/flow.py`. A model is used only in `judge` and `draft`. `check` is plain code, so the model cannot approve its own quote.
-
-## The decisions behind it
-
-<The three decisions a client should know about, one sentence each, with a link to its record in `docs/decisions/`. The full list is in `docs/DECISIONS.md`.>
+Agreement text is public, so it may be sent. Questions are masked first. Names, phone numbers, account numbers and register rows never leave. Every call is logged, and the client's checker reads that log. The full rules are in [docs/DATA_RULES.md](docs/DATA_RULES.md).
 
 ## What we would not ship yet
 
-<Three limits a client should know, each with the number or the example that shows it.>
+- **Wording outside our topic list.** Search knows how contracts phrase twelve topics. A question on a thirteenth relies on plain keywords.
+- **Two partners in one question.** The assistant answers for one agreement at a time.
+- **Names we have never seen.** Masking knows the people in the hand-over. A new name with no title, such as "ask Kiran", would pass.
+
+## Credits
+
+Build 4, PG Diploma in AI-ML and Agentic AI Engineering, IIT Gandhinagar, Cohort 2. By Pritam Chavhan, Om, Adwin and Rishabh.
+
+Agreement texts: CUAD v1, The Atticus Project, CC BY 4.0, cleaned by our script. Amul is named to make the case concrete. It did not supply this project or its data, and the desk, its people and every business figure are invented for teaching.
