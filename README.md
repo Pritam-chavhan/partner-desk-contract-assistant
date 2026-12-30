@@ -33,7 +33,21 @@ pip install -r requirements.txt
 
 ## The flow
 
-<Your LangGraph diagram, exported to `docs/graph.png`, with one sentence per node.>
+```mermaid
+graph TD
+    start([Question from the desk]) --> mask[mask: hide personal data]
+    mask --> search[search: find passages in the agreement]
+    search -->|passages| judge[judge: does a passage settle it?]
+    search -->|none| decline[decline, with the reason]
+    judge -->|yes| draft[draft: answer with quotes]
+    judge -->|no| decline
+    draft --> check[check: is each quote in the file?]
+    check -->|all found| answer[answer, clause and file]
+    check -->|not found, first try| draft
+    check -->|not found, second try| decline
+```
+
+The flow is in `src/flow.py`. A model is used only in `judge` and `draft`. `check` is plain code, so the model cannot approve its own quote.
 
 ## The decisions behind it
 
