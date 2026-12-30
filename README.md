@@ -19,11 +19,15 @@ Frozen-test run at tag `v1-freeze`, commit `<hash>`, written by `client/accept.p
 
 ```
 pip install -r requirements.txt
-<command>      # rebuild the clean corpus from handover/partner_desk_handover.zip
-<command>      # build the index
-<command>      # ask one question
-<command>      # answer the golden set and score it
+python -m src.ingest                   # rebuild the clean corpus from the zip
+python -m src.register_check           # list register rows that contradict their agreement
+python -m src.flow --agreement AGR-4169 --ask "What renewal term follows the first term?"
+sh run_golden.sh flow                  # answer the golden set and score every system
+python -m pytest -q                    # the tests
 ```
+
+There is no index to build: an agreement is cut and searched when the question arrives, inside one file.
+`src/thin.py` and the first four systems need no key. The flow needs `OPENROUTER_API_KEY` and `MODEL` in `.env`.
 
 <State how long each command takes on a 2-core Codespace and roughly what one question costs in tokens.>
 

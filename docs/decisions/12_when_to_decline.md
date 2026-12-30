@@ -1,0 +1,56 @@
+# Decision 12: When does the assistant decline? A wrong decline costs time, a false clause costs trust.
+
+**DRAFT for Pritam. Check every line, change what you disagree with, fill sections 7 and 8, then delete this line.**
+
+| | |
+|---|---|
+| Owner | Pritam, Flow and Safety Owner |
+| Kind | Argue |
+| Belongs to | R6, link D |
+| Status | open |
+
+## 1. Why it matters to the desk
+
+Counsel refused the last tool because it described a clause that did not exist.
+
+## 2. Options we considered
+
+| Option | What it would cost |
+|---|---|
+| Decline only when search finds nothing | Search always finds something close, so false clauses get through |
+| Decline when the judge says no passage settles it | One more call for each question; some real clauses are lost |
+| Decline whenever there is any doubt | Few false clauses, but the desk goes back to reading |
+
+## 3. What we read
+
+| Source, with its link | What we read or tried there | What we took from it |
+|---|---|---|
+| Project brief, page 12 | At most 6 false clauses in 40, at least 36 right in 60 | The desk accepts more wrong declines than false clauses |
+| TO FILL by Pritam: your own source | | |
+
+## 4. What we tested ourselves
+
+Measured on the 36 draft questions (23 with a clause, 13 without), before our own labels. Replace with the golden-set number and its commit.
+
+Without a decline rule the baseline gave a false clause on 13 of 13 questions. With a rule that a sentence must speak about the topic, it gave 0 of 13 and lost no right clause. TO FILL with the key: the same two numbers for the flow.
+
+## 5. What we chose, and why
+
+Decline in four cases: no readable file, no passage, the judge finds no clause, or no quote passes the check. Each gives its own reason.
+
+## 6. What we gave up, and what would change our mind
+
+We lose some answers that a person would find. If wrong declines pass 1 in 5 on the golden set, we would let the judge pass doubtful cases to the draft step, since the quote check still guards the door.
+
+## 7. Who
+
+| | Member |
+|---|---|
+| Whose idea was the option we chose? | TO FILL. Say so if it came from an AI assistant |
+| Who argued for another option, and which one? | TO FILL. Write "nobody" if nobody did |
+| Who decided? | TO FILL |
+| Who reviewed this record? | TO FILL |
+
+## 8. The answer in 60 seconds
+
+TO FILL by Pritam, in your own words.
