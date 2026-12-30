@@ -50,7 +50,14 @@ The official test is run once, at the freeze. Until then this table stays empty 
 | Thin pipeline | | | | | |
 | Final flow | | | | | |
 
-Progress on our own questions is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
+On our own 52 practice questions, before two of us labelled them:
+
+| System | Right clause | False clause |
+|---|---|---|
+| Thin pipeline | 11 of 34 | 18 of 18 |
+| Flow | 33 of 34 | 0 of 18 |
+
+The practice questions are ours, so expect the official numbers to be lower. Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
 ## Run it
 
@@ -68,7 +75,7 @@ Ask your own question:
 python -m src.flow --agreement AGR-4169 --ask "What renewal term follows the first term?"
 ```
 
-The flow needs an OpenRouter key and a model name in `.env` (copy `.env.example`). The baseline in `src/thin.py` needs neither.
+The flow needs a key and a model name in `.env` (copy `.env.example`). It works with any service that speaks the OpenAI format; we used `gemini-3.5-flash-lite`. The baseline in `src/thin.py` needs neither.
 
 ## What is where
 
@@ -98,7 +105,8 @@ Agreement text is public, so it may be sent. Questions are masked first. Names, 
 
 ## What we would not ship yet
 
-- **Wording outside our topic list.** Search knows how contracts phrase twelve topics. A question on a thirteenth relies on plain keywords.
+- **Wording outside our topic list.** Search knows how contracts phrase 21 topics. A question on anything else relies on plain keywords and more passages.
+- **Everyday words for failure.** Asked what a partner pays "if its deliveries keep failing", the flow declined, although the agreement has a clause on performance penalties.
 - **Two partners in one question.** The assistant answers for one agreement at a time.
 - **Names we have never seen.** Masking knows the people in the hand-over. A new name with no title, such as "ask Kiran", would pass.
 

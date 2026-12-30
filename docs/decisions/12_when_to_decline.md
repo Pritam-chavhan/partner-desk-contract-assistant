@@ -30,9 +30,15 @@ Counsel refused the last tool because it described a clause that did not exist.
 
 ## 4. What we tested ourselves
 
-Measured on the 36 draft questions (23 with a clause, 13 without), before our own labels. Replace with the golden-set number and its commit.
+Measured on 30 December on our 52 draft questions (34 with a clause, 18 without), before the two labels were in. Replace with the golden-set number and its commit.
 
-Without a decline rule the baseline gave a false clause on 13 of 13 questions. With a rule that a sentence must speak about the topic, it gave 1 of 13 and lost no right clause. TO FILL with the key: the same two numbers for the flow.
+| System | False clause | Real clause declined |
+|---|---|---|
+| Baseline, never declines | 18 of 18 | 0 of 34 |
+| Rule: a sentence must speak about the topic | 4 of 18 | 1 of 34 |
+| Flow with a judge | 0 of 18 | 1 of 34 |
+
+The one real clause it declined is G48: what Dynamex pays if deliveries keep failing. The clause was in front of the judge, which did not connect "keep failing" with "Monthly Performance Failures".
 
 ## 5. What we chose, and why
 

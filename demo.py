@@ -36,7 +36,7 @@ def run(*command):
 
 def show_answer(agreement, question):
     load_dotenv()
-    if os.getenv("OPENROUTER_API_KEY") and os.getenv("MODEL"):
+    if (os.getenv("API_KEY") or os.getenv("OPENROUTER_API_KEY")) and os.getenv("MODEL"):
         from src.flow import HANDOVER, answer_question, build_flow
         from src.mask import names_from_handover
         from src.retrieve import search

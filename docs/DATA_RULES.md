@@ -37,6 +37,10 @@ Check made on 30 December 2026, before any model call, with the client's own che
 | Register and ledger, as they arrived | 4 | 348 | 4 |
 | Register and ledger, after `mask()` | 0 | 0 | 0 |
 
+A trial of 85 calls on 30 December also passed: 0 e-mails, 0 numbers, 0 names.
+
+**The free service we tested with may use what it receives for training.** We send it only public agreement text and masked questions. For real desk agreements we would need signed terms, or a model on our own machines.
+
 ## Our own use of AI assistants
 
 We do not paste these into a chat assistant: `.env`, anything from `register/`, `finance/` or `mail/`, and `client/frozen_test.jsonl`. They hold personal data, a secret, or the client's sealed test.

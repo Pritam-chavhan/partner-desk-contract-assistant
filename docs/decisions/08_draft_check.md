@@ -31,7 +31,7 @@ The desk's first term is that every quote is in the file. A model cannot be the 
 
 ## 4. What we tested ourselves
 
-Tests show that a quote with "two (2)" in place of "one (1)" is refused, and that the flow stops after two drafts. TO FILL with the key: how many questions needed the second try, and how many it saved.
+Tests show that a quote with "two (2)" in place of "one (1)" is refused, and that the flow stops after two drafts. In the trial with gemini-3.5-flash-lite, all 33 drafts passed the check at the first try, so the second try was never needed.
 
 ## 5. What we chose, and why
 
@@ -39,7 +39,7 @@ Every word in order, in code, and two tries. The second try is told which quote 
 
 ## 6. What we gave up, and what would change our mind
 
-A few good answers are declined. If the log shows that third tries often succeed, we would raise the limit.
+A few good answers are declined. The second try has not earned its place yet. We keep it because a weaker model may need it, and it costs nothing when unused.
 
 ## 7. Who
 
