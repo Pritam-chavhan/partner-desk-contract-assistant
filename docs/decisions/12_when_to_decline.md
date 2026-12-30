@@ -59,4 +59,6 @@ We lose some answers that a person would find. If wrong declines pass 1 in 5 on 
 
 ## 8. The answer in 60 seconds
 
-TO FILL by Pritam, in your own words.
+*A draft to start from. Say it aloud, then rewrite it the way you talk.*
+
+A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. We decline in four cases: no file, no passage, no clause, or a quote we cannot prove. In our trial that gave zero invented clauses out of 18, and one wrong no out of 34. I would take that trade again.

@@ -10,8 +10,8 @@ MIN_WORDS, MAX_WORDS = 5, 120      # the client's limits for one quote
 WORD = re.compile(r"[A-Za-z0-9]+")
 
 
-def find_quote(quote, text):
-    """Return the agreement's own words for this quote, or None if they are not there."""
+def locate(quote, text):
+    """Return (start, end) of the quote in the text, or None if the words are not there in order."""
     wanted = [w.lower() for w in WORD.findall(quote)]
     if not MIN_WORDS <= len(wanted) <= MAX_WORDS:
         return None
@@ -20,9 +20,14 @@ def find_quote(quote, text):
     words = [m.group().lower() for m in places]
     for i in range(len(words) - len(wanted) + 1):
         if words[i] == wanted[0] and words[i:i + len(wanted)] == wanted:
-            start, end = places[i].start(), places[i + len(wanted) - 1].end()
-            return " ".join(text[start:end].split())
+            return places[i].start(), places[i + len(wanted) - 1].end()
     return None
+
+
+def find_quote(quote, text):
+    """Return the agreement's own words for this quote, or None if they are not there."""
+    place = locate(quote, text)
+    return " ".join(text[place[0]:place[1]].split()) if place else None
 
 
 def check_quotes(quotes, text):

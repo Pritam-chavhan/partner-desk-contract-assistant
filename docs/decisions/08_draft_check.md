@@ -52,4 +52,6 @@ A few good answers are declined. The second try has not earned its place yet. We
 
 ## 8. The answer in 60 seconds
 
-TO FILL by Pritam, in your own words.
+*A draft to start from. Say it aloud, then rewrite it the way you talk.*
+
+The model does not mark its own homework. Plain code takes each quote and looks for every word, in order, in the agreement. One changed word and it fails. A failed quote gets one more try, then we decline. In our trial all 33 quotes passed first time, so the second try has not earned its place yet. We keep it for weaker models, and it costs nothing when it is not used.

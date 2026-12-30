@@ -20,6 +20,8 @@ Desk    Does the mPhase agreement stop either side
 Decline The agreement I was given has no clause on this point.
 ```
 
+![The demo page: a question on the left, the clause marked in the agreement on the right](docs/demo.png)
+
 ## How it works
 
 ```mermaid
@@ -65,7 +67,8 @@ The practice questions are ours, so expect the official numbers to be lower. Eac
 pip install -r requirements.txt
 python -m src.ingest               # rebuild the clean agreements from the zip
 python -m src.register_check       # list register rows that contradict their agreement
-python demo.py                     # the six demo steps, one by one
+python app.py                      # the demo page, at http://localhost:8000
+python demo.py                     # the six demo steps in the terminal
 python -m pytest -q                # the tests
 ```
 
@@ -86,6 +89,7 @@ The flow needs a key and a model name in `.env` (copy `.env.example`). It works 
 | `src/retrieve.py`, `src/thin.py` | Cuts, searches and quotes. Our baseline | Adwin |
 | `golden/`, `run_golden.sh` | Our own test questions and how we score | Rishabh |
 | `src/flow.py`, `src/verify.py`, `src/mask.py` | The flow, the quote check and the masking | Pritam |
+| `app.py`, `web/` | The demo page: ask, and see the clause lit up in the agreement | Pritam |
 | `docs/decisions/` | Twelve choices: the options, the evidence and the cost | All |
 
 ## What crosses the line

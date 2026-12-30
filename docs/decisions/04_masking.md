@@ -51,4 +51,6 @@ It misses a new person with no title, a known name in small letters, and numbers
 
 ## 8. The answer in 60 seconds
 
-TO FILL by Pritam, in your own words.
+*A draft to start from. Say it aloud, then rewrite it the way you talk.*
+
+Masking runs before any model call, in a fixed order: e-mails, bank codes, long numbers, then names. E-mails go first because a name hides inside them. On the eight real mails the client's checker found 25 pieces of personal data before masking and none after. It is not perfect. A new name with no title, like "ask Kiran", would pass. We say that openly, and the call log lets anyone check.
