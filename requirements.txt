@@ -9,3 +9,5 @@ rank-bm25
 spacy
 pandas
 python-dotenv
+openai
+pytest
