@@ -44,7 +44,7 @@ It misses a new person with no title, a known name in small letters, and numbers
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | TO FILL. Say so if it came from an AI assistant |
+| Whose idea was the option we chose? | TO FILL |
 | Who argued for another option, and which one? | TO FILL. Write "nobody" if nobody did |
 | Who decided? | TO FILL |
 | Who reviewed this record? | TO FILL |

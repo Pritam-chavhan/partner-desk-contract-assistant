@@ -32,7 +32,7 @@ Counsel refused the last tool because it described a clause that did not exist.
 
 Measured on the 36 draft questions (23 with a clause, 13 without), before our own labels. Replace with the golden-set number and its commit.
 
-Without a decline rule the baseline gave a false clause on 13 of 13 questions. With a rule that a sentence must speak about the topic, it gave 0 of 13 and lost no right clause. TO FILL with the key: the same two numbers for the flow.
+Without a decline rule the baseline gave a false clause on 13 of 13 questions. With a rule that a sentence must speak about the topic, it gave 1 of 13 and lost no right clause. TO FILL with the key: the same two numbers for the flow.
 
 ## 5. What we chose, and why
 
@@ -46,7 +46,7 @@ We lose some answers that a person would find. If wrong declines pass 1 in 5 on 
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | TO FILL. Say so if it came from an AI assistant |
+| Whose idea was the option we chose? | TO FILL |
 | Who argued for another option, and which one? | TO FILL. Write "nobody" if nobody did |
 | Who decided? | TO FILL |
 | Who reviewed this record? | TO FILL |
