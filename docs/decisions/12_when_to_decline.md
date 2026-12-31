@@ -42,13 +42,23 @@ It lost two real clauses. G48 asks what Dynamex pays if deliveries "keep failing
 
 **On the desk's sealed test, 1 January.** The flow gave a false clause in 9 of 40 (23% ± 7) and wrongly declined 5 of 60. The limit was 6 of 40, so we did not meet this term. Our own no-clause questions had not warned us.
 
+**After the official run, 1 January.** Our first guess was that the flow quotes a real clause that does not answer the question. We wrote 24 trap questions for that: no clause on the point, but a similar one nearby (`golden/trap_questions.json`). They were drafted with an AI assistant from the public agreements and are not labelled by two members. Then we tried a second reader, one more model call that sees only the question and the quotes.
+
+| Questions | Submitted flow | With the second reader |
+|---|---|---|
+| 24 traps, false clauses | 1 | 0 |
+| 24 older ones without a clause, false clauses | 0 | 0 |
+| 49 older ones with a clause, answered | 47 | 47 |
+
+The one it stopped (T04) asks about leaving without a reason; the flow had quoted leaving after a breach. For the first row the flow ran afresh. For the others we used its stored answers of 30 December. The second reader is safe on these questions, but one case does not prove that it helps. If the true rate on our traps were the 9 in 40 of the official test, we would see 1 or fewer in 24 only about 2 times in 100. So our traps are still easier than the desk's questions, and our guess does not explain the official result.
+
 ## 5. What we chose, and why
 
 Decline in three cases: no readable file, no clause after reading every passage, or no quote that passes the check. Each gives its own reason. The words say what we did ("I read all 23 passages and found no clause"), not that no clause exists. If our file stops before its end, the answer says so. The page also offers the closest passage for a person to check.
 
 ## 6. What we gave up, and what would change our mind
 
-We lose some answers that a person would find: 5 of 60 on the sealed test. The larger problem is the other side, 9 false clauses. The judge says yes too easily, and the quote check cannot catch a real clause that does not answer the question. Next we would add a last step that asks whether the quoted words answer this exact question, and test it on harder no-clause questions of our own. We would accept a few more wrong declines for that.
+We lose some answers that a person would find: 5 of 60 on the sealed test. The larger problem is the other side, 9 false clauses. The quote check proves that the words are real, not that they answer the question. We built a second reader for that, but left it off: the evidence is one case, and the official result belongs to the flow without it. Next we would ask the desk for new questions without a clause, written by its own people, and switch the second reader on if it brings the false clauses below 6 in 40 there.
 
 ## 7. Who
 
@@ -61,4 +71,4 @@ We lose some answers that a person would find: 5 of 60 on the sealed test. The l
 
 ## 8. The answer in 60 seconds
 
-A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our own tests that gave no false clause in 24 questions. On the desk's sealed test it gave 9 in 40, and the limit was 6. So we missed that term, and I say it openly. The words were real, but they did not answer the question. Next I would add a last check: does this quote answer exactly what was asked?
+A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our own tests that gave no false clause in 24 questions. On the desk's sealed test it gave 9 in 40, and the limit was 6. So we missed that term, and I say it openly. All its quotes were real words from the file, so the quote check alone is not enough. I then built a second reader that asks: does this quote answer exactly what was asked? It broke nothing, but on my own trap questions it had only one mistake to stop. That is not proof, so it is switched off, and I would test it next on new questions from the desk.
