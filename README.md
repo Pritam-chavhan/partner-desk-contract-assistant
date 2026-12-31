@@ -55,16 +55,14 @@ The official test is run once, at the freeze. Until then this table stays empty 
 | Thin pipeline | | | | | |
 | Final flow | | | | | |
 
-On our own 52 practice questions, before two of us labelled them:
+Our own test has 28 questions, each on a different agreement. Rishabh and Om labelled them alone and agreed on 22 of 28 (Cohen's kappa 0.57).
 
 | System | Right clause | False clause |
 |---|---|---|
-| Thin pipeline | 11 of 34 | 18 of 18 |
-| Flow | 33 of 34 | 0 of 18 |
+| Thin pipeline, no language model | 3 of 18 | 10 of 10 |
+| Flow | 17 of 18 | 0 of 10 |
 
-The practice questions are ours, so expect the official numbers to be lower.
-
-We did not trust that result, so we wrote 21 fresh questions after the search was finished. They were harder: the thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test is.
+Such a good score made us suspicious, because the questions are ours. So we also wrote 21 fresh questions after the search was finished. The thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test is.
 
 Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
