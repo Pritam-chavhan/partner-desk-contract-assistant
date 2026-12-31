@@ -5,7 +5,7 @@
 | Owner | Pritam, Flow and Safety Owner |
 | Kind | Argue |
 | Belongs to | R6, link D |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -54,7 +54,7 @@ We lose some answers that a person would find. If wrong declines pass 1 in 5 on 
 |---|---|
 | Whose idea was the option we chose? | To add on the decision call |
 | Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Who decided? | Pritam, as owner |
 | Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds

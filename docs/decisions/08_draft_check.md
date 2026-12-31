@@ -5,7 +5,7 @@
 | Owner | Pritam, Flow and Safety Owner |
 | Kind | Measure |
 | Belongs to | R7, link D |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -46,7 +46,7 @@ A few good answers are declined. The second try has not earned its place yet. We
 |---|---|
 | Whose idea was the option we chose? | To add on the decision call |
 | Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Who decided? | Pritam, as owner |
 | Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds
