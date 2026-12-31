@@ -1,5 +1,3 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Who did what
 
 Marks are individual. Each member's marks rest on that member's own commits, reviews, answers and chapter in the video. This file is the map that points to that evidence; the evidence itself is the git history.
@@ -25,16 +23,11 @@ Team of three: the Retrieval Owner also takes R6, and the third member takes R7 
 
 ## Members
 
-Copy one block per member. Each member fills and commits their own block.
+Each member keeps their own page, so that everyone commits their own.
 
-### <Name> (<GitHub handle>)
-
-| Field | Entry |
-|---|---|
-| Role | |
-| Pull requests I wrote | |
-| Pull requests I reviewed | |
-| Decision records I own, in `docs/decisions/` | |
-| One decision I took, and the number behind it | |
-| One thing I got wrong, and what it taught me | |
-| My chapter in the video | |
+| Member | Role | Page |
+|---|---|---|
+| Pritam | Flow and Safety Owner | [docs/contributions/pritam.md](contributions/pritam.md) |
+| Om | Data Owner | [docs/contributions/om.md](contributions/om.md) |
+| Adwin | Retrieval Owner | [docs/contributions/adwin.md](contributions/adwin.md) |
+| Rishabh | Evaluation Owner | [docs/contributions/rishabh.md](contributions/rishabh.md) |

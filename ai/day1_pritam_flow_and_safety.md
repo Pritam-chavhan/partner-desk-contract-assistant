@@ -1,6 +1,6 @@
 # First version of the build
 
-- **Who and what:** Pritam, with Claude (Opus 5.6), 30 December 2026.
+- **Who and what:** Pritam, with an AI assistant, 30 December 2026.
 - **Asked for:** a repository, a role plan and a first version of the code, written so that the team can explain it.
 - **Got:** first versions of the source files, tests and draft documents.
 - **Used, rejected, and why:** TO FILL by Pritam after reading the code.
