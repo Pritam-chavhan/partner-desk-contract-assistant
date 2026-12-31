@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Label the golden set</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#e6ece7;color:#14231d;font:17px/1.5 system-ui,sans-serif;display:grid;grid-template-columns:minmax(330px,4fr) 7fr;height:100vh}
+.side{padding:30px 32px;overflow:auto}
+h1{font-size:19px;margin:0 0 4px}.soft{color:#5a6b62;font-size:14.5px;margin:0}
+#question{font-size:24px;line-height:1.3;margin:28px 0 20px}
+button{font:inherit;border-radius:6px;padding:11px 16px;border:1px solid #14573f;background:#fff;color:#14573f;cursor:pointer}
+button.on{background:#14573f;color:#fff}:focus-visible{outline:3px solid #14573f;outline-offset:2px}
+.pick{display:grid;gap:10px}.row{display:flex;gap:10px;margin-top:22px;flex-wrap:wrap}
+progress{width:100%;margin-top:26px;accent-color:#14573f}
+.file{background:#fff;display:flex;flex-direction:column;min-height:0;border-left:1px solid #cfd8d1}
+.bar{padding:12px 40px;border-bottom:1px solid #cfd8d1;display:flex;gap:12px;align-items:center}
+input{font:inherit;padding:8px 11px;border:1px solid #cfd8d1;border-radius:6px;flex:1;min-width:0}
+#text{overflow:auto;padding:28px 40px 50vh;white-space:pre-wrap;font:16.5px/1.65 Charter,Georgia,serif;flex:1}
+mark{background:#d8f16a;color:inherit}mark.now{outline:2px solid #14231d}
+@media(max-width:820px){body{grid-template-columns:1fr;height:auto}.file{height:80vh}}
+</style>
+</head>
+<body>
+<section class="side">
+  <h1 id="who"></h1>
+  <p class="soft">Work alone. Read the agreement, then decide: does one of its clauses settle this question?</p>
+  <p id="question"></p>
+  <div class="pick">
+    <button data-label="answer">Yes, a clause settles it (A)</button>
+    <button data-label="decline">No clause on this point (D)</button>
+  </div>
+  <div class="row"><button id="back">Back</button><button id="next">Next</button><button id="save">Save my labels</button></div>
+  <progress id="done"></progress>
+  <p class="soft" id="count"></p>
+</section>
+<section class="file">
+  <div class="bar"><input id="find" placeholder="Find a word in this agreement, then press Enter for the next one" aria-label="Find a word"><span class="soft" id="hits"></span></div>
+  <div id="text" tabindex="0"></div>
+</section>
+<script>
+const data = /*DATA*/null, $ = id => document.getElementById(id), store = "labels_" + data.who;
+let at = 0, hit = 0, labels = {};
+try { labels = JSON.parse(localStorage.getItem(store)) || {}; } catch {}
+
+function draw() {
+  const q = data.questions[at];
+  $("who").textContent = data.who[0].toUpperCase() + data.who.slice(1) + ", question " + (at + 1) + " of " + data.questions.length;
+  $("question").textContent = q.question;
+  document.querySelectorAll("[data-label]").forEach(b => b.classList.toggle("on", labels[q.qid] === b.dataset.label));
+  const n = Object.keys(labels).length;
+  $("done").max = data.questions.length; $("done").value = n;
+  $("count").textContent = n + " labelled, " + data.needed + " needed" + (n >= data.needed ? ". You can save now, or go on." : ".") + " " + q.agreement_id + ", " + q.file;
+}
+function go(to) { at = Math.max(0, Math.min(data.questions.length - 1, to)); $("find").value = ""; find(); $("text").scrollTop = 0; draw(); }
+function label(value) {
+  labels[data.questions[at].qid] = value;
+  try { localStorage.setItem(store, JSON.stringify(labels)); } catch {}
+  draw();
+}
+function find() {
+  const text = data.texts[data.questions[at].file], word = $("find").value.trim().toLowerCase(), box = $("text");
+  box.replaceChildren(); hit = 0; let from = 0, n = 0;
+  if (word.length > 1) for (let i; (i = text.toLowerCase().indexOf(word, from)) >= 0; from = i + word.length, n++) {
+    const m = document.createElement("mark"); m.textContent = text.slice(i, i + word.length); box.append(text.slice(from, i), m);
+  }
+  box.append(text.slice(from)); $("hits").textContent = word.length > 1 ? n + " found" : ""; jump(0);
+}
+function jump(step) {
+  const all = [...document.querySelectorAll("mark")]; if (!all.length) return;
+  all[hit].classList.remove("now"); hit = (hit + step + all.length) % all.length;
+  all[hit].classList.add("now"); all[hit].scrollIntoView({block: "center"});
+}
+$("find").oninput = find;
+$("find").onkeydown = e => { if (e.key === "Enter") jump(e.shiftKey ? -1 : 1); };
+$("back").onclick = () => go(at - 1); $("next").onclick = () => go(at + 1);
+document.querySelectorAll("[data-label]").forEach(b => b.onclick = () => label(b.dataset.label));
+document.onkeydown = e => {
+  if (e.target.tagName === "INPUT" || e.metaKey || e.ctrlKey) return;
+  if (e.key === "a") label("answer"); if (e.key === "d") label("decline");
+  if (e.key === "ArrowRight") go(at + 1); if (e.key === "ArrowLeft") go(at - 1);
+};
+$("save").onclick = () => {
+  const left = data.questions.slice(0, data.needed).filter(q => !labels[q.qid]);
+  if (left.length) { go(data.questions.indexOf(left[0])); $("count").textContent = left.length + " still to label. This is the first one."; return; }
+  const cell = s => '"' + String(s).replaceAll('"', '""') + '"';
+  const rows = data.questions.map(q => [q.qid, q.agreement_id, q.file, q.question, labels[q.qid] || ""].map(cell).join(","));
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob(["qid,agreement_id,file,question,label\n" + rows.join("\n") + "\n"], {type: "text/csv"}));
+  a.download = "labels_" + data.who + ".csv"; a.click();
+  $("count").textContent = "Saved. Move " + a.download + " into the golden folder.";
+};
+go(0);
+</script>
+</body>
+</html>
