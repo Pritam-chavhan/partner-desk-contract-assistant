@@ -48,12 +48,14 @@ Three ideas carry the design:
 
 ## Where we stand
 
-The official test is run once, at the freeze. Until then this table stays empty on purpose.
+We ran the desk's sealed test once, on 1 January 2027: 100 questions, 60 with a clause and 40 without. **The flow meets every term except one: it gives a false clause too often.**
 
 | System | Quotes found in the file<br/>(at least 98%) | Right clause<br/>(at least 36 of 60) | False clause<br/>(at most 6 of 40) | Register errors found<br/>(at least 10 of 14) | Personal data sent<br/>(none) |
 |---|---|---|---|---|---|
-| Thin pipeline | | | | | |
-| Final flow | | | | | |
+| Thin pipeline | 93 of 98 (95% ± 2), not met | 9 of 60 (15% ± 5), not met | 38 of 40 (95% ± 3), not met | 12, with 3 false alarms | no model used |
+| **Final flow** | **64 of 64, met** | **53 of 60 (88% ± 4), met** | **9 of 40 (23% ± 7), not met** | **12, with 3 false alarms, met** | **none in 200 calls, met** |
+
+Compared with the thin pipeline, the flow finds six times as many right clauses and gives a quarter of the false ones. It is still 3 above the limit of 6. We did not change the code and run it again: a test you have already seen is no longer a test.
 
 Our own test has 28 questions, each on a different agreement. Rishabh and Om labelled them alone and agreed on 22 of 28 (Cohen's kappa 0.57).
 
@@ -62,7 +64,7 @@ Our own test has 28 questions, each on a different agreement. Rishabh and Om lab
 | Thin pipeline, no language model | 3 of 18 | 10 of 10 |
 | Flow | 17 of 18 | 0 of 10 |
 
-Such a good score made us suspicious, because the questions are ours. So we also wrote 21 fresh questions after the search was finished. The thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test is.
+Such a good score made us suspicious, because the questions are ours. So we also wrote 21 fresh questions after the search was finished. The thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test was, and it showed what ours had missed. Our questions without a clause were too easy: the flow gave no false clause in 24 of them, and 9 in the desk's 40.
 
 Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
@@ -114,6 +116,7 @@ Agreement text is public, so it may be sent. Questions are masked first. Names, 
 
 ## What we would not ship yet
 
+- **Questions with no clause behind them.** Roughly one time in four, the flow then quotes a real clause that does not answer the question. The quote check cannot see this, because the words are in the file. Until it is fixed, a person must read the marked clause before anyone relies on it.
 - **Wording outside our topic list.** Search knows how contracts phrase 21 topics. On 15 fresh questions the list did not help, and four clauses were outside the first ten passages. The second look is there for these.
 - **Indirect questions.** Two of 49 clauses were missed with the text in front of the model. One question asked what a partner pays "if its deliveries keep failing", and the clause says "Monthly Performance Failures".
 - **Two partners in one question.** The assistant answers for one agreement at a time.

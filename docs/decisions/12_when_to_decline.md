@@ -40,13 +40,15 @@ It lost two real clauses. G48 asks what Dynamex pays if deliveries "keep failing
 
 **On our golden set, 31 December.** On the 28 labelled questions, the flow gave no false clause in 10 and wrongly declined 1 of 18 (G48).
 
+**On the desk's sealed test, 1 January.** The flow gave a false clause in 9 of 40 (23% ± 7) and wrongly declined 5 of 60. The limit was 6 of 40, so we did not meet this term. Our own no-clause questions had not warned us.
+
 ## 5. What we chose, and why
 
 Decline in three cases: no readable file, no clause after reading every passage, or no quote that passes the check. Each gives its own reason. The words say what we did ("I read all 23 passages and found no clause"), not that no clause exists. If our file stops before its end, the answer says so. The page also offers the closest passage for a person to check.
 
 ## 6. What we gave up, and what would change our mind
 
-We lose some answers that a person would find. If wrong declines pass 1 in 5 on the golden set, we would let the judge pass doubtful cases to the draft step, since the quote check still guards the door.
+We lose some answers that a person would find: 5 of 60 on the sealed test. The larger problem is the other side, 9 false clauses. The judge says yes too easily, and the quote check cannot catch a real clause that does not answer the question. Next we would add a last step that asks whether the quoted words answer this exact question, and test it on harder no-clause questions of our own. We would accept a few more wrong declines for that.
 
 ## 7. Who
 
@@ -59,4 +61,4 @@ We lose some answers that a person would find. If wrong declines pass 1 in 5 on 
 
 ## 8. The answer in 60 seconds
 
-A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our trial that gave no invented clause in 24 questions, and two wrong answers of no out of 49. I would take that trade again.
+A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our own tests that gave no false clause in 24 questions. On the desk's sealed test it gave 9 in 40, and the limit was 6. So we missed that term, and I say it openly. The words were real, but they did not answer the question. Next I would add a last check: does this quote answer exactly what was asked?
