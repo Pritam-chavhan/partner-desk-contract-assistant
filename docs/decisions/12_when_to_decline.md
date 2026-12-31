@@ -50,7 +50,20 @@ It lost two real clauses. G48 asks what Dynamex pays if deliveries "keep failing
 | 24 older ones without a clause, false clauses | 0 | 0 |
 | 49 older ones with a clause, answered | 47 | 47 |
 
-The one it stopped (T04) asks about leaving without a reason; the flow had quoted leaving after a breach. For the first row the flow ran afresh. For the others we used its stored answers of 30 December. The second reader is safe on these questions, but one case does not prove that it helps. If the true rate on our traps were the 9 in 40 of the official test, we would see 1 or fewer in 24 only about 2 times in 100. So our traps are still easier than the desk's questions, and our guess does not explain the official result.
+The one it stopped (T04) asks about leaving without a reason; the flow had quoted leaving after a breach. One case proves little, and the traps did not reproduce the official failure. So how hard a question is was not the whole story.
+
+**Then we looked at the wording.** Our questions are short and pointed. The desk's public samples in `client/sample_questions.jsonl` are broad and take the clause for granted. We wrote 50 questions in that style (`golden/desk_style_questions.json`): 36 without a clause and 14 with one. Half were for improving the second reader and half only for checking it. In the end we did not change it after seeing results.
+
+| Desk-style questions | Submitted flow | With the second reader |
+|---|---|---|
+| False clause, practice half | 3 of 18 | 0 of 18 |
+| False clause, check half | 2 of 18 | 1 of 18 |
+| False clause, both | 5 of 36 (14% ± 6) | 1 of 36 (3% ± 3) |
+| Right clause, both | 11 of 14 | 11 of 14 |
+
+The five mistakes are of three kinds. Asked for a right to leave without a reason, the flow quoted a right not to renew (DN13, DN14). Asked for a limit on the amount of damages, it quoted a clause that excludes indirect damages (DN26, DN27). Asked what happens when a party is sold, it quoted the clause on assignment (DN19). The second reader stopped all but DN14.
+
+Three limits of this evidence. The numbers are small. The questions and their labels were drafted with an AI assistant from the public agreements, and two members have not labelled them. And some cases can be argued: a lawyer might count a ban on indirect damages as a limit. We cannot say that these are the mistakes of the official run, because the desk's scorer gives totals only.
 
 ## 5. What we chose, and why
 
@@ -58,7 +71,9 @@ Decline in three cases: no readable file, no clause after reading every passage,
 
 ## 6. What we gave up, and what would change our mind
 
-We lose some answers that a person would find: 5 of 60 on the sealed test. The larger problem is the other side, 9 false clauses. The quote check proves that the words are real, not that they answer the question. We built a second reader for that, but left it off: the evidence is one case, and the official result belongs to the flow without it. Next we would ask the desk for new questions without a clause, written by its own people, and switch the second reader on if it brings the false clauses below 6 in 40 there.
+We lose some answers that a person would find: 5 of 60 on the sealed test. The larger problem is the other side, 9 false clauses. The quote check proves that the words are real, not that they answer the question. The second reader closes most of that gap in our own tests, for one more model call per answer. The submitted flow runs without it, because the official result belongs to that flow and each system gets one official run. We would switch it on in the improved version. We would drop it if new questions labelled by two members, or by the desk, showed that it declines more right answers than it stops false ones.
+
+Two right answers are still lost on the desk-style questions. In DY07 the clause gives the right to leave but no notice period, and the judge wanted both. In DY10 the model shortened the quote with dots, and the quote check refused it twice. The third miss, DY02, is our marking: the quote is from the right clause but stops one word before the words we had marked. We left the count at 11.
 
 ## 7. Who
 
@@ -71,4 +86,4 @@ We lose some answers that a person would find: 5 of 60 on the sealed test. The l
 
 ## 8. The answer in 60 seconds
 
-A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our own tests that gave no false clause in 24 questions. On the desk's sealed test it gave 9 in 40, and the limit was 6. So we missed that term, and I say it openly. All its quotes were real words from the file, so the quote check alone is not enough. I then built a second reader that asks: does this quote answer exactly what was asked? It broke nothing, but on my own trap questions it had only one mistake to stop. That is not proof, so it is switched off, and I would test it next on new questions from the desk.
+A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our own tests that gave no false clause in 24 questions. On the desk's sealed test it gave 9 in 40, and the limit was 6. So we missed that term, and I say it openly. All its quotes were real words from the file, so the quote check alone is not enough. We then saw that the desk words its questions more broadly than we did. On 50 practice questions in that style the flow made the same kind of mistake, 5 in 36. A second reader, which asks whether the quote answers the exact question, brought that to 1 and lost no right answer. It has not taken the official test, so I do not claim that it passes. It is for the improved version.

@@ -66,7 +66,14 @@ Our own test has 28 questions, each on a different agreement. Rishabh and Om lab
 
 Such a good score made us suspicious, because the questions are ours. So we also wrote 21 fresh questions after the search was finished. The thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test was, and there the flow gave 9 false clauses in 40, after none in our own 24.
 
-**What we tried after the official run.** We wrote 24 trap questions: no clause on the point, but a similar one nearby. The submitted flow fell for only 1 of them. We also tried a second reader that asks whether the quoted words answer the exact question. It stopped that one and kept all 47 right answers on our older questions. One case is too few to show that it helps, and the traps did not reproduce the official failure, so we do not yet know its cause. The second reader is in the code (`--second-reader`) but switched off. The official result belongs to the flow without it.
+**What we found after the official run.** Our questions were short and pointed. The desk's public samples are broad and take the clause for granted ("What restriction on competing or on dealing in competing products does the agreement place on a party?"). So we wrote 50 practice questions in that style, 36 without a clause, and the same kind of mistake appeared. We then added a second reader, which asks whether the quoted words answer the exact question.
+
+| 50 practice questions in the desk's style | False clause | Right clause |
+|---|---|---|
+| Submitted flow | 5 of 36 (14% ± 6) | 11 of 14 |
+| With the second reader | 1 of 36 (3% ± 3) | 11 of 14 |
+
+It also kept all 47 right answers on our older questions. **The second reader has not taken the desk's official test, so the official result above stands and the submitted flow runs without it.** It is in the code behind `--second-reader`, for the improved version. Decision 12 has the details and the limits of this evidence.
 
 Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
