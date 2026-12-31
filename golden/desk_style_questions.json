@@ -4,7 +4,7 @@
   "set": "practice",
   "topic": "compete",
   "file": "doc_7484.txt",
-  "question": "What restriction on competing or on dealing in similar products does the supply agreement between Hovione and Intersect (AGR-7484) put on a party?",
+  "question": "What restriction on competing or on dealing in similar products does the supply agreement between Hovione and Intersect (AGR-2260) put on a party?",
   "expect": "decline",
   "evidence": []
  },
@@ -13,7 +13,7 @@
   "set": "check",
   "topic": "compete",
   "file": "doc_7140.txt",
-  "question": "What restriction on competing or on dealing in similar products does the reseller agreement between Vayyar and Inde Living (AGR-7140) put on a party?",
+  "question": "What restriction on competing or on dealing in similar products does the reseller agreement between Vayyar and Inde Living (AGR-8446) put on a party?",
   "expect": "decline",
   "evidence": []
  },
@@ -22,7 +22,7 @@
   "set": "practice",
   "topic": "compete",
   "file": "doc_4468.txt",
-  "question": "What restriction on competing or on dealing in similar products does the web site hosting agreement between i-on and Centrack (AGR-4468) put on a party?",
+  "question": "What restriction on competing or on dealing in similar products does the web site hosting agreement between i-on and Centrack (AGR-3993) put on a party?",
   "expect": "decline",
   "evidence": []
  },
@@ -31,7 +31,7 @@
   "set": "check",
   "topic": "audit",
   "file": "doc_4326.txt",
-  "question": "What right does a party have to check the other side's records or premises under the sales and marketing agreement between SightLife Surgical and Imprimis (AGR-4326)?",
+  "question": "What right does a party have to check the other side's records or premises under the sales and marketing agreement between SightLife Surgical and Imprimis (AGR-5407)?",
   "expect": "decline",
   "evidence": []
  },
@@ -40,7 +40,7 @@
   "set": "practice",
   "topic": "audit",
   "file": "doc_9159.txt",
-  "question": "What right does a party have to check the other side's records or premises under the sponsorship agreement between Bob Stallings Racing and GAINSCO (AGR-9159)?",
+  "question": "What right does a party have to check the other side's records or premises under the sponsorship agreement between Bob Stallings Racing and GAINSCO (AGR-9075)?",
   "expect": "decline",
   "evidence": []
  },
@@ -49,7 +49,7 @@
   "set": "check",
   "topic": "audit",
   "file": "doc_9563.txt",
-  "question": "What right does a party have to check the other side's records or premises under the distributor agreement between Envision and Sierra Mountain Minerals (AGR-9563)?",
+  "question": "What right does a party have to check the other side's records or premises under the distributor agreement between Envision and Sierra Mountain Minerals (AGR-5863)?",
   "expect": "decline",
   "evidence": []
  },
@@ -58,7 +58,7 @@
   "set": "practice",
   "topic": "audit",
   "file": "doc_6744.txt",
-  "question": "What right does a party have to check the other side's records or premises under the programming agreement between MediaCo and WBLS-WLIB (AGR-6744)?",
+  "question": "What right does a party have to check the other side's records or premises under the programming agreement between MediaCo and WBLS-WLIB (AGR-6768)?",
   "expect": "decline",
   "evidence": []
  },
@@ -67,7 +67,7 @@
   "set": "check",
   "topic": "audit",
   "file": "doc_9525.txt",
-  "question": "What right does a party have to check the other side's records or premises under the reseller agreement between i3 ICS and Bravatek (AGR-9525)?",
+  "question": "What right does a party have to check the other side's records or premises under the reseller agreement between i3 ICS and Bravatek (AGR-3309)?",
   "expect": "decline",
   "evidence": []
  },
@@ -76,7 +76,7 @@
   "set": "practice",
   "topic": "insurance",
   "file": "doc_3244.txt",
-  "question": "What insurance does the reseller agreement between PivX and Detto (AGR-3244) require a party to keep?",
+  "question": "What insurance does the reseller agreement between PivX and Detto (AGR-8315) require a party to keep?",
   "expect": "decline",
   "evidence": []
  },
@@ -85,7 +85,7 @@
   "set": "check",
   "topic": "insurance",
   "file": "doc_5156.txt",
-  "question": "What insurance does the sponsorship agreement between Ford Motor Media and iVillage (AGR-5156) require a party to keep?",
+  "question": "What insurance does the sponsorship agreement between Ford Motor Media and iVillage (AGR-7067) require a party to keep?",
   "expect": "decline",
   "evidence": []
  },
@@ -93,8 +93,8 @@
   "qid": "DN11",
   "set": "practice",
   "topic": "insurance",
-  "file": "doc_1697.txt",
-  "question": "What insurance does the hosting agreement between eGain and Eliance (AGR-1697) require a party to keep?",
+  "file": "doc_7140.txt",
+  "question": "What insurance does the reseller agreement between Vayyar and Inde Living (AGR-8446) require a party to keep?",
   "expect": "decline",
   "evidence": []
  },
@@ -103,7 +103,7 @@
   "set": "check",
   "topic": "insurance",
   "file": "doc_7951.txt",
-  "question": "What insurance does the co-branding agreement for the Songs 4 Worship series (AGR-7951) require a party to keep?",
+  "question": "What insurance does the co-branding agreement for the Songs 4 Worship series (AGR-3385) require a party to keep?",
   "expect": "decline",
   "evidence": []
  },
@@ -112,7 +112,7 @@
   "set": "practice",
   "topic": "exit",
   "file": "doc_8596.txt",
-  "question": "Under the transportation agreement between Martin Operating and Midstream Fuel (AGR-8596), what right does a party have to leave without giving a reason, and with how much notice?",
+  "question": "Under the transportation agreement between Martin Operating and Midstream Fuel (AGR-5399), what right does a party have to leave without giving a reason, and with how much notice?",
   "expect": "decline",
   "evidence": []
  },
@@ -121,7 +121,7 @@
   "set": "check",
   "topic": "exit",
   "file": "doc_9042.txt",
-  "question": "Under the supply agreement between Cremer and Ultragenyx (AGR-9042), what right does a party have to leave without giving a reason, and with how much notice?",
+  "question": "Under the supply agreement between Cremer and Ultragenyx (AGR-4604), what right does a party have to leave without giving a reason, and with how much notice?",
   "expect": "decline",
   "evidence": []
  },
@@ -129,8 +129,8 @@
   "qid": "DN15",
   "set": "practice",
   "topic": "exit",
-  "file": "doc_1697.txt",
-  "question": "Under the hosting agreement between eGain and Eliance (AGR-1697), what right does a party have to leave without giving a reason, and with how much notice?",
+  "file": "doc_3147.txt",
+  "question": "Under the manufacturing agreement between Stremick Heritage Foods and Premier Nutrition (AGR-5619), what right does a party have to leave without giving a reason, and with how much notice?",
   "expect": "decline",
   "evidence": []
  },
@@ -139,7 +139,7 @@
   "set": "check",
   "topic": "renewal",
   "file": "doc_9132.txt",
-  "question": "After the first term of the master franchise agreement of Smaaash (AGR-9132) ends, what renewal term follows?",
+  "question": "After the first term of the master franchise agreement of Smaaash (AGR-9881) ends, what renewal term follows?",
   "expect": "decline",
   "evidence": []
  },
@@ -148,7 +148,7 @@
   "set": "practice",
   "topic": "renewal",
   "file": "doc_3322.txt",
-  "question": "After the first term of the sponsorship agreement between Logan's Roadhouse and Southern Racing Promotions (AGR-3322) ends, what renewal term follows?",
+  "question": "After the first term of the sponsorship agreement between Logan's Roadhouse and Southern Racing Promotions (AGR-4934) ends, what renewal term follows?",
   "expect": "decline",
   "evidence": []
  },
@@ -157,7 +157,7 @@
   "set": "check",
   "topic": "renewal",
   "file": "doc_7774.txt",
-  "question": "After the first term of the promotion agreement between CNET and Cyberian Outpost (AGR-7774) ends, what renewal term follows?",
+  "question": "After the first term of the promotion agreement between CNET and Cyberian Outpost (AGR-6240) ends, what renewal term follows?",
   "expect": "decline",
   "evidence": []
  },
@@ -166,7 +166,7 @@
   "set": "practice",
   "topic": "control",
   "file": "doc_8527.txt",
-  "question": "What happens, or what right does a party get, under the distributor agreement between Tripath and Uniquest (AGR-8527) if the other side is sold or comes under new control?",
+  "question": "What happens, or what right does a party get, under the distributor agreement between Tripath and Uniquest (AGR-4789) if the other side is sold or comes under new control?",
   "expect": "decline",
   "evidence": []
  },
@@ -175,7 +175,7 @@
   "set": "check",
   "topic": "control",
   "file": "doc_9525.txt",
-  "question": "What happens, or what right does a party get, under the reseller agreement between i3 ICS and Bravatek (AGR-9525) if the other side is sold or comes under new control?",
+  "question": "What happens, or what right does a party get, under the reseller agreement between i3 ICS and Bravatek (AGR-3309) if the other side is sold or comes under new control?",
   "expect": "decline",
   "evidence": []
  },
@@ -184,7 +184,7 @@
   "set": "practice",
   "topic": "control",
   "file": "doc_5116.txt",
-  "question": "What happens, or what right does a party get, under the promotion agreement between PageMaster and Go Call (AGR-5116) if the other side is sold or comes under new control?",
+  "question": "What happens, or what right does a party get, under the promotion agreement between PageMaster and Go Call (AGR-3022) if the other side is sold or comes under new control?",
   "expect": "decline",
   "evidence": []
  },
@@ -193,7 +193,7 @@
   "set": "check",
   "topic": "control",
   "file": "doc_3939.txt",
-  "question": "What happens, or what right does a party get, under the distributorship agreement between Signature Orthopaedics and CPM Medical (AGR-3939) if the other side is sold or comes under new control?",
+  "question": "What happens, or what right does a party get, under the distributorship agreement between Signature Orthopaedics and CPM Medical (AGR-5343) if the other side is sold or comes under new control?",
   "expect": "decline",
   "evidence": []
  },
@@ -202,7 +202,7 @@
   "set": "practice",
   "topic": "assign",
   "file": "doc_4468.txt",
-  "question": "What limits does the web site hosting agreement between i-on and Centrack (AGR-4468) put on assigning or transferring it to someone else?",
+  "question": "What limits does the web site hosting agreement between i-on and Centrack (AGR-3993) put on assigning or transferring it to someone else?",
   "expect": "decline",
   "evidence": []
  },
@@ -211,7 +211,7 @@
   "set": "check",
   "topic": "assign",
   "file": "doc_5589.txt",
-  "question": "What limits does the distributor agreement between Comware and International Test Systems (AGR-5589) put on assigning or transferring it to someone else?",
+  "question": "What limits does the distributor agreement between Comware and International Test Systems (AGR-3233) put on assigning or transferring it to someone else?",
   "expect": "decline",
   "evidence": []
  },
@@ -220,7 +220,7 @@
   "set": "practice",
   "topic": "cap",
   "file": "doc_1035.txt",
-  "question": "What limit does the co-branding agreement between mPhase and Lucent (AGR-1035) put on the amount a party can be made to pay in damages?",
+  "question": "What limit does the co-branding agreement between mPhase and Lucent (AGR-8255) put on the amount a party can be made to pay in damages?",
   "expect": "decline",
   "evidence": []
  },
@@ -229,7 +229,7 @@
   "set": "check",
   "topic": "cap",
   "file": "doc_7774.txt",
-  "question": "What limit does the promotion agreement between CNET and Cyberian Outpost (AGR-7774) put on the amount a party can be made to pay in damages?",
+  "question": "What limit does the promotion agreement between CNET and Cyberian Outpost (AGR-6240) put on the amount a party can be made to pay in damages?",
   "expect": "decline",
   "evidence": []
  },
@@ -238,7 +238,7 @@
   "set": "practice",
   "topic": "cap",
   "file": "doc_5156.txt",
-  "question": "What limit does the sponsorship agreement between Ford Motor Media and iVillage (AGR-5156) put on the amount a party can be made to pay in damages?",
+  "question": "What limit does the sponsorship agreement between Ford Motor Media and iVillage (AGR-7067) put on the amount a party can be made to pay in damages?",
   "expect": "decline",
   "evidence": []
  },
@@ -247,7 +247,7 @@
   "set": "check",
   "topic": "staff",
   "file": "doc_4326.txt",
-  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the sales and marketing agreement between SightLife Surgical and Imprimis (AGR-4326) set?",
+  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the sales and marketing agreement between SightLife Surgical and Imprimis (AGR-5407) set?",
   "expect": "decline",
   "evidence": []
  },
@@ -256,7 +256,7 @@
   "set": "practice",
   "topic": "staff",
   "file": "doc_5288.txt",
-  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the distributor agreement between NETGEAR and Ingram Micro (AGR-5288) set?",
+  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the distributor agreement between NETGEAR and Ingram Micro (AGR-4169) set?",
   "expect": "decline",
   "evidence": []
  },
@@ -265,7 +265,7 @@
   "set": "check",
   "topic": "staff",
   "file": "doc_9132.txt",
-  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the master franchise agreement of Smaaash (AGR-9132) set?",
+  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the master franchise agreement of Smaaash (AGR-9881) set?",
   "expect": "decline",
   "evidence": []
  },
@@ -274,7 +274,7 @@
   "set": "practice",
   "topic": "price",
   "file": "doc_3142.txt",
-  "question": "What right does a party have under the supply agreement between Organic Preparations and Agape (AGR-3142) to prices or terms as good as those given to others?",
+  "question": "What right does a party have under the supply agreement between Organic Preparations and Agape (AGR-9805) to prices or terms as good as those given to others?",
   "expect": "decline",
   "evidence": []
  },
@@ -283,7 +283,7 @@
   "set": "check",
   "topic": "price",
   "file": "doc_3147.txt",
-  "question": "What right does a party have under the manufacturing agreement between Stremick Heritage Foods and Premier Nutrition (AGR-3147) to prices or terms as good as those given to others?",
+  "question": "What right does a party have under the manufacturing agreement between Stremick Heritage Foods and Premier Nutrition (AGR-5619) to prices or terms as good as those given to others?",
   "expect": "decline",
   "evidence": []
  },
@@ -292,7 +292,7 @@
   "set": "practice",
   "topic": "price",
   "file": "doc_7774.txt",
-  "question": "What right does a party have under the promotion agreement between CNET and Cyberian Outpost (AGR-7774) to prices or terms as good as those given to others?",
+  "question": "What right does a party have under the promotion agreement between CNET and Cyberian Outpost (AGR-6240) to prices or terms as good as those given to others?",
   "expect": "decline",
   "evidence": []
  },
@@ -301,7 +301,7 @@
   "set": "check",
   "topic": "minimum",
   "file": "doc_4684.txt",
-  "question": "What minimum purchase, order or sales amount does the co-branding agreement between PC Quote and ABW (AGR-4684) require?",
+  "question": "What minimum purchase, order or sales amount does the co-branding agreement between PC Quote and ABW (AGR-6928) require?",
   "expect": "decline",
   "evidence": []
  },
@@ -310,7 +310,7 @@
   "set": "practice",
   "topic": "minimum",
   "file": "doc_4468.txt",
-  "question": "What minimum purchase, order or sales amount does the web site hosting agreement between i-on and Centrack (AGR-4468) require?",
+  "question": "What minimum purchase, order or sales amount does the web site hosting agreement between i-on and Centrack (AGR-3993) require?",
   "expect": "decline",
   "evidence": []
  },
@@ -319,7 +319,7 @@
   "set": "check",
   "topic": "licence",
   "file": "doc_9042.txt",
-  "question": "What licence to use the other side's property does the supply agreement between Cremer and Ultragenyx (AGR-9042) give?",
+  "question": "What licence to use the other side's property does the supply agreement between Cremer and Ultragenyx (AGR-4604) give?",
   "expect": "decline",
   "evidence": []
  },
@@ -328,7 +328,7 @@
   "set": "practice",
   "topic": "compete",
   "file": "doc_5116.txt",
-  "question": "What restriction on competing or on dealing in similar products does the promotion agreement between PageMaster and Go Call (AGR-5116) put on a party?",
+  "question": "What restriction on competing or on dealing in similar products does the promotion agreement between PageMaster and Go Call (AGR-3022) put on a party?",
   "expect": "answer",
   "evidence": [
    "Go Call shall not engage in the same or similar promotions"
@@ -339,7 +339,7 @@
   "set": "check",
   "topic": "compete",
   "file": "doc_3322.txt",
-  "question": "What restriction on competing or on dealing in similar products does the sponsorship agreement between Logan's Roadhouse and Southern Racing Promotions (AGR-3322) put on a party?",
+  "question": "What restriction on competing or on dealing in similar products does the sponsorship agreement between Logan's Roadhouse and Southern Racing Promotions (AGR-4934) put on a party?",
   "expect": "answer",
   "evidence": [
    "competitive with Logan"
@@ -350,7 +350,7 @@
   "set": "practice",
   "topic": "audit",
   "file": "doc_7951.txt",
-  "question": "What right does a party have to check the other side's records or premises under the co-branding agreement for the Songs 4 Worship series (AGR-7951)?",
+  "question": "What right does a party have to check the other side's records or premises under the co-branding agreement for the Songs 4 Worship series (AGR-3385)?",
   "expect": "answer",
   "evidence": [
    "right to inspect the other party’s books"
@@ -361,7 +361,7 @@
   "set": "check",
   "topic": "audit",
   "file": "doc_5116.txt",
-  "question": "What right does a party have to check the other side's records or premises under the promotion agreement between PageMaster and Go Call (AGR-5116)?",
+  "question": "What right does a party have to check the other side's records or premises under the promotion agreement between PageMaster and Go Call (AGR-3022)?",
   "expect": "answer",
   "evidence": [
    "right to examine the books and records"
@@ -372,7 +372,7 @@
   "set": "practice",
   "topic": "insurance",
   "file": "doc_9159.txt",
-  "question": "What insurance does the sponsorship agreement between Bob Stallings Racing and GAINSCO (AGR-9159) require a party to keep?",
+  "question": "What insurance does the sponsorship agreement between Bob Stallings Racing and GAINSCO (AGR-9075) require a party to keep?",
   "expect": "answer",
   "evidence": [
    "following types of insurance coverage"
@@ -383,7 +383,7 @@
   "set": "check",
   "topic": "exit",
   "file": "doc_7140.txt",
-  "question": "Under the reseller agreement between Vayyar and Inde Living (AGR-7140), what right does a party have to leave without giving a reason, and with how much notice?",
+  "question": "Under the reseller agreement between Vayyar and Inde Living (AGR-8446), what right does a party have to leave without giving a reason, and with how much notice?",
   "expect": "answer",
   "evidence": [
    "terminate this Agreement without cause"
@@ -394,7 +394,7 @@
   "set": "practice",
   "topic": "exit",
   "file": "doc_4326.txt",
-  "question": "Under the sales and marketing agreement between SightLife Surgical and Imprimis (AGR-4326), what right does a party have to leave without giving a reason, and with how much notice?",
+  "question": "Under the sales and marketing agreement between SightLife Surgical and Imprimis (AGR-5407), what right does a party have to leave without giving a reason, and with how much notice?",
   "expect": "answer",
   "evidence": [
    "terminate this Agreement at any time for any reason"
@@ -404,11 +404,11 @@
   "qid": "DY08",
   "set": "check",
   "topic": "renewal",
-  "file": "doc_1697.txt",
-  "question": "After the first term of the hosting agreement between eGain and Eliance (AGR-1697) ends, what renewal term follows?",
+  "file": "doc_4468.txt",
+  "question": "After the first term of the web site hosting agreement between i-on and Centrack (AGR-3993) ends, what renewal term follows?",
   "expect": "answer",
   "evidence": [
-   "renew automatically for successive"
+   "one (1) month periods"
   ]
  },
  {
@@ -416,7 +416,7 @@
   "set": "practice",
   "topic": "renewal",
   "file": "doc_8292.txt",
-  "question": "After the first term of the sponsorship agreement between MP3.com and Tickets.com (AGR-8292) ends, what renewal term follows?",
+  "question": "After the first term of the sponsorship agreement between MP3.com and Tickets.com (AGR-8138) ends, what renewal term follows?",
   "expect": "answer",
   "evidence": [
    "right to renew the Agreement for another year"
@@ -427,7 +427,7 @@
   "set": "check",
   "topic": "control",
   "file": "doc_1707.txt",
-  "question": "What happens, or what right does a party get, under the co-branding agreement between i-Escrow and 2TheMart (AGR-1707) if the other side is sold or comes under new control?",
+  "question": "What happens, or what right does a party get, under the co-branding agreement between i-Escrow and 2TheMart (AGR-5305) if the other side is sold or comes under new control?",
   "expect": "answer",
   "evidence": [
    "acquired by another company during the term"
@@ -438,7 +438,7 @@
   "set": "practice",
   "topic": "assign",
   "file": "doc_1035.txt",
-  "question": "What limits does the co-branding agreement between mPhase and Lucent (AGR-1035) put on assigning or transferring it to someone else?",
+  "question": "What limits does the co-branding agreement between mPhase and Lucent (AGR-8255) put on assigning or transferring it to someone else?",
   "expect": "answer",
   "evidence": [
    "shall not be assigned by mPhase"
@@ -449,7 +449,7 @@
   "set": "check",
   "topic": "staff",
   "file": "doc_4186.txt",
-  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the manufacturing agreement between Invasix and its contractor (AGR-4186) set?",
+  "question": "What restriction on hiring or soliciting the other side's employees or contractors does the manufacturing agreement between Invasix and its contractor (AGR-8171) set?",
   "expect": "answer",
   "evidence": [
    "will not be allowed to employ employees"
@@ -460,7 +460,7 @@
   "set": "practice",
   "topic": "minimum",
   "file": "doc_1633.txt",
-  "question": "What minimum purchase, order or sales amount does the distributor agreement between Snotarator and SMSA Ballinger (AGR-1633) require?",
+  "question": "What minimum purchase, order or sales amount does the distributor agreement between Snotarator and SMSA Ballinger (AGR-3511) require?",
   "expect": "answer",
   "evidence": [
    "Minimum order of"
@@ -471,7 +471,7 @@
   "set": "check",
   "topic": "licence",
   "file": "doc_7774.txt",
-  "question": "What licence to use the other side's property does the promotion agreement between CNET and Cyberian Outpost (AGR-7774) give?",
+  "question": "What licence to use the other side's property does the promotion agreement between CNET and Cyberian Outpost (AGR-6240) give?",
   "expect": "answer",
   "evidence": [
    "license"
