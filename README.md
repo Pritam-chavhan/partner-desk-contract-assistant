@@ -1,5 +1,7 @@
 # Partner Desk Contract Assistant
 
+**See it in the browser:** https://partner-desk-one.vercel.app shows our test questions, the answers our flow gave and the clause marked in each contract, mistakes included.
+
 **Ask about a partner agreement. Get the clause, word for word, or a plain "I found none".**
 
 A partner agreement renewed itself for another year because someone opened the file 11 days too late. The Partner Desk holds 41 agreements, each drafted by a different law firm, and the answer to "can we leave, and by when?" sits in a different place in every one. This assistant finds it, proves it, and says no when there is nothing to find.
