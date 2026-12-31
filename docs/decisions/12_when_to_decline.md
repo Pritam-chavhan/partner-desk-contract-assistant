@@ -1,7 +1,5 @@
 # Decision 12: When does the assistant decline? A wrong decline costs time, a false clause costs trust.
 
-**DRAFT for Pritam. Check every line, change what you disagree with, fill sections 7 and 8, then delete this line.**
-
 | | |
 |---|---|
 | Owner | Pritam, Flow and Safety Owner |
@@ -26,11 +24,10 @@ Counsel refused the last tool because it described a clause that did not exist.
 | Source, with its link | What we read or tried there | What we took from it |
 |---|---|---|
 | Project brief, page 12 | At most 6 false clauses in 40, at least 36 right in 60 | The desk accepts more wrong declines than false clauses |
-| TO FILL by Pritam: your own source | | |
 
 ## 4. What we tested ourselves
 
-Measured on 30 December on our 52 draft questions (34 with a clause, 18 without), before the two labels were in. Replace with the golden-set number and its commit.
+Measured on 30 December on our 52 draft questions (34 with a clause, 18 without), before anyone had labelled them.
 
 | System | False clause | Real clause declined |
 |---|---|---|
@@ -40,6 +37,8 @@ Measured on 30 December on our 52 draft questions (34 with a clause, 18 without)
 | The same flow on 21 fresh questions | 0 of 6 | 1 of 15 |
 
 It lost two real clauses. G48 asks what Dynamex pays if deliveries "keep failing"; the clause says "Monthly Performance Failures". F04 asks when the loss becomes SUNWAI's; the clause says "title and risk of loss shall pass". Both clauses were in front of the judge, so this is its reading, not the search. The second look ran 29 times, saved 3 answers and never led to an invented clause.
+
+**On our golden set, 31 December.** On the 28 labelled questions, the flow gave no false clause in 10 and wrongly declined 1 of 18 (G48).
 
 ## 5. What we chose, and why
 
@@ -53,13 +52,11 @@ We lose some answers that a person would find. If wrong declines pass 1 in 5 on 
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | TO FILL |
-| Who argued for another option, and which one? | TO FILL. Write "nobody" if nobody did |
-| Who decided? | TO FILL |
-| Who reviewed this record? | TO FILL |
+| Whose idea was the option we chose? | To add on the decision call |
+| Who argued for another option, and which one? | To add on the decision call |
+| Who decided? | To add on the decision call |
+| Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds
-
-*A draft to start from. Say it aloud, then rewrite it the way you talk.*
 
 A wrong no costs the desk ten minutes of reading. An invented clause costs its trust, and that is why it dropped the last tool. So when in doubt, we say no. But we earn that no: we read the whole agreement first, and we say how much we read. In our trial that gave no invented clause in 24 questions, and two wrong answers of no out of 49. I would take that trade again.

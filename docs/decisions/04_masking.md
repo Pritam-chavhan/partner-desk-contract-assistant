@@ -1,7 +1,5 @@
 # Decision 4: What does masking look for, in what order, and what would it miss?
 
-**DRAFT for Pritam. Check every line, change what you disagree with, fill sections 7 and 8, then delete this line.**
-
 | | |
 |---|---|
 | Owner | Pritam, Flow and Safety Owner |
@@ -27,7 +25,6 @@ Counsel will not sign off if one name or phone number of the desk leaves our cod
 | Source, with its link | What we read or tried there | What we took from it |
 |---|---|---|
 | Project brief, page 8 | Patterns, business rules and named-entity recognition, in that order of trust | Start with what code can prove |
-| TO FILL by Pritam: your own source | | |
 
 ## 4. What we tested ourselves
 
@@ -47,13 +44,11 @@ It misses a new name in small letters ("ask deepika"), a name that is also a wor
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | TO FILL |
-| Who argued for another option, and which one? | TO FILL. Write "nobody" if nobody did |
-| Who decided? | TO FILL |
-| Who reviewed this record? | TO FILL |
+| Whose idea was the option we chose? | To add on the decision call |
+| Who argued for another option, and which one? | To add on the decision call |
+| Who decided? | To add on the decision call |
+| Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds
-
-*A draft to start from. Say it aloud, then rewrite it the way you talk.*
 
 Masking runs before any model call, in a fixed order: e-mails, bank codes, long numbers, then names. E-mails go first because a name hides inside them. The client's checker found 25 pieces of personal data in the eight real mails before masking, and none after. But we had built the list of names from those same mails, so that test was too kind. So we tried 30 first names it had never seen. It missed all 30. Now a capitalised word that no agreement uses is hidden too, and it catches all 30. It still misses a name in small letters, and a name that is also a word, like Mark.
