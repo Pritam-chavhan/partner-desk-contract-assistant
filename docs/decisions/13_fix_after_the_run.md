@@ -46,7 +46,7 @@ We hand in a flow that we already know how to improve. If the desk gives a new s
 | Whose idea was the option we chose? | The brief gives the improved version its own tag |
 | Who argued for another option, and which one? | Pritam. He first wanted the fix in the submitted version the same night |
 | Who decided? | Pritam, as owner of the decision |
-| Who reviewed this record? | Adwin, in the pull request |
+| Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds
 

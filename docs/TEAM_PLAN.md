@@ -7,7 +7,7 @@ The roles below are a proposal. Swap them if someone prefers another, then updat
 | Member | Role | Builds | Decisions |
 |---|---|---|---|
 | Om | Data Owner | `src/ingest.py`, `src/register_check.py`, `docs/DATA_AUDIT.md` (R1, R2) | 1, 5, 9 |
-| Adwin | Retrieval Owner | `src/index.py`, `src/retrieve.py`, `src/thin.py` (R3) | 2, 6, 10 |
+| Adwin | Retrieval Owner | `src/retrieve.py`, `src/thin.py` (R3) | 2, 6, 10 |
 | Rishabh | Evaluation Owner | `golden/golden_set.jsonl`, `docs/EVAL_LOG.md`, the official runs (R4, R5) | 3, 7, 11 |
 | Pritam | Flow and Safety Owner | `src/flow.py`, `src/verify.py`, `src/mask.py`, `docs/DATA_RULES.md` (R6, R7, R8) | 4, 8, 12 |
 

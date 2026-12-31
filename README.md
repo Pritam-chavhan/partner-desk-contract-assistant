@@ -98,6 +98,17 @@ python -m src.flow --agreement AGR-4169 --ask "What renewal term follows the fir
 
 The flow needs a key and a model name in `.env` (copy `.env.example`). It works with any service that speaks the OpenAI format; we used `gemini-3.5-flash-lite`. The baseline in `src/thin.py` needs neither.
 
+## When a partner changes hands
+
+```bash
+python -m src.partner_sold Purolator
+```
+
+One page for the Head of the desk: what each side may do when control changes, whether the agreement can be assigned, and what was paid in FY 2025-26. It uses the second reader, because an invented clause is the worst mistake here.
+
+- **The clauses.** Our own questions hold 13 on control and assignment. With the second reader, the flow gave no false clause in the 8 without one, and found 4 of the 5 clauses. We used some of these questions while we built it, so this is not a sealed result.
+- **The payments.** They are added up in code, and no ledger row goes to the model. The ledger has 5 payments posted twice and 4 reversals, so a plain sum is wrong. A second script gave the same total for all 41 agreement numbers. Dollars and rupees stay apart.
+
 ## What is where
 
 | Path | What it does | Owner |
@@ -108,7 +119,8 @@ The flow needs a key and a model name in `.env` (copy `.env.example`). It works 
 | `golden/`, `run_golden.sh` | Our own test questions and how we score | Rishabh |
 | `src/flow.py`, `src/verify.py`, `src/mask.py` | The flow, the quote check and the masking | Pritam |
 | `app.py`, `web/` | The demo page: ask, and see the clause lit up in the agreement | Pritam |
-| `docs/decisions/` | Twelve choices: the options, the evidence and the cost | All |
+| `src/partner_sold.py` | The bonus page: a partner is bought, what now? | Pritam |
+| `docs/decisions/` | Thirteen choices: the options, the evidence and the cost | All |
 
 ## What crosses the line
 
