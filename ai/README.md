@@ -1,10 +1,10 @@
-# AI chats
+# How we used AI
 
-AI use is open in this build. This folder shows how you used it. Keep every chat that shaped a decision or produced code you merged.
+AI use is open in this build. We used an assistant for the large first versions: code, tests, draft questions and draft documents. The labels, the official run and the reviews are our own. Each member has one short page here with what came from AI, what changed after testing, and how it was checked.
 
-## One file per chat
+## The kit's rules for this folder
 
-Name it `dayN_member_topic.md`, for example `day1_member2_chunking.md`. Each file holds:
+One file per chat. Name it `dayN_member_topic.md`, for example `day1_member2_chunking.md`. Each file holds:
 
 1. Who ran it, the tool and model, and the purpose in one line.
 2. The prompts you sent.
