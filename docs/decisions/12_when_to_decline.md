@@ -79,9 +79,9 @@ Two right answers are still lost on the desk-style questions. In DY07 the clause
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | Pritam, as owner |
+| Whose idea was the option we chose? | The brief: a missing answer must have its own path in the flow |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was to give a best guess and mark it as unsure. The last tool lost the desk’s trust with one invented clause |
+| Who decided? | Pritam, as owner of the decision |
 | Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds

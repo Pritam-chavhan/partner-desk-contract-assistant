@@ -44,9 +44,9 @@ It misses a new name in small letters ("ask deepika"), a name that is also a wor
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | Pritam, as owner |
+| Whose idea was the option we chose? | The brief gives the first steps: patterns, then rules. The last step came from our own test with 30 new names |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was a named-entity model. It would also hide party names, which the search needs |
+| Who decided? | Pritam, as owner of the decision |
 | Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds
