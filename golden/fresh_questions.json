@@ -1,0 +1,179 @@
+[
+ {
+  "qid": "F01",
+  "file": "doc_8527.txt",
+  "question": "How long must Uniquest keep Tripath's secrets once the deal is over?",
+  "expect": "answer",
+  "evidence": [
+   "for a period of three years after any termination or non-renewal of the Agreement"
+  ]
+ },
+ {
+  "qid": "F02",
+  "file": "doc_3244.txt",
+  "question": "Detto received an incomplete delivery from PivX. How fast must it complain?",
+  "expect": "answer",
+  "evidence": [
+   "within 10 days of receipt, give written notice to PivX of any claim of damage or missing portions"
+  ]
+ },
+ {
+  "qid": "F03",
+  "file": "doc_4857.txt",
+  "question": "When does Flotek have to settle its bills from Florida Chemical?",
+  "expect": "answer",
+  "evidence": [
+   "Payment of FCC invoices shall be due within sixty (60) days of the respective invoice date"
+  ]
+ },
+ {
+  "qid": "F04",
+  "file": "doc_5150.txt",
+  "question": "From which moment is it SUNWAI's loss if the goods get damaged on the way?",
+  "expect": "answer",
+  "evidence": [
+   "Title and risk of loss shall pass to the Distributor at the Delivery Point"
+  ]
+ },
+ {
+  "qid": "F05",
+  "file": "doc_1707.txt",
+  "question": "A disaster stops i-Escrow and 2TheMart for months. Can one of them pull out?",
+  "expect": "answer",
+  "evidence": [
+   "if a force majeure event interferes with the operation of this Agreement for sixty (60) days or more, either party can terminate this Agreement"
+  ]
+ },
+ {
+  "qid": "F06",
+  "file": "doc_4861.txt",
+  "question": "What happens to the Premier Nutrition agreement if Fonterra goes bust?",
+  "expect": "answer",
+  "evidence": [
+   "This Agreement will automatically terminate if either Party becomes insolvent"
+  ]
+ },
+ {
+  "qid": "F07",
+  "file": "doc_9042.txt",
+  "question": "Ultragenyx breaks a promise in the Cremer agreement. How long does it get to put things right?",
+  "expect": "answer",
+  "evidence": [
+   "does not cure such breach within sixty (60) days of receiving notice"
+  ]
+ },
+ {
+  "qid": "F08",
+  "file": "doc_7484.txt",
+  "question": "A finished medicine must be pulled from the shops. Who runs that, Hovione or Intersect?",
+  "expect": "answer",
+  "evidence": [
+   "INTERSECT shall be responsible for conducting any recall of Finished Product"
+  ]
+ },
+ {
+  "qid": "F09",
+  "file": "doc_9132.txt",
+  "question": "Can the Smaaash franchisee get an outside firm to do its work?",
+  "expect": "answer",
+  "evidence": [
+   "Franchisee shall perform its obligations hereunder without using subcontractors"
+  ]
+ },
+ {
+  "qid": "F10",
+  "file": "doc_4468.txt",
+  "question": "What does i-on charge Centrack for extra help with the web site?",
+  "expect": "answer",
+  "evidence": [
+   "Additional Web site administration services will be billed at $200 per hour"
+  ]
+ },
+ {
+  "qid": "F11",
+  "file": "doc_7140.txt",
+  "question": "How must a formal letter be sent to Vayyar?",
+  "expect": "answer",
+  "evidence": [
+   "shall be given in person, by courier or by registered mail"
+  ]
+ },
+ {
+  "qid": "F12",
+  "file": "doc_2200.txt",
+  "question": "What certificate must Purolator hold for hazardous freight?",
+  "expect": "answer",
+  "evidence": [
+   "maintain at their own expense a current Dangerous Goods Training Certificate for both air and ground"
+  ]
+ },
+ {
+  "qid": "F13",
+  "file": "doc_8527.txt",
+  "question": "What figures must Uniquest send Tripath every month?",
+  "expect": "answer",
+  "evidence": [
+   "monthly reports of inventory on hand and sales relating to the Products"
+  ]
+ },
+ {
+  "qid": "F14",
+  "file": "doc_1633.txt",
+  "question": "Snotarator ka price kis currency mein likha hai?",
+  "expect": "answer",
+  "evidence": [
+   "All prices stated are in United States dollars"
+  ]
+ },
+ {
+  "qid": "F15",
+  "file": "doc_7951.txt",
+  "question": "Songs 4 Worship is blocked for eight months by a strike. Can the other side leave?",
+  "expect": "answer",
+  "evidence": [
+   "which suspension exceeds six (6) consecutive months, the non-suspending party may terminate this Agreement upon ten (10) days written notice"
+  ]
+ },
+ {
+  "qid": "F16",
+  "file": "doc_1035.txt",
+  "question": "How many days does mPhase get to pay a Lucent invoice?",
+  "expect": "decline",
+  "evidence": []
+ },
+ {
+  "qid": "F17",
+  "file": "doc_5116.txt",
+  "question": "How much liability insurance must Go Call carry?",
+  "expect": "decline",
+  "evidence": []
+ },
+ {
+  "qid": "F18",
+  "file": "doc_9159.txt",
+  "question": "The race season is cancelled by an epidemic. What does the GAINSCO agreement say?",
+  "expect": "decline",
+  "evidence": []
+ },
+ {
+  "qid": "F19",
+  "file": "doc_8051.txt",
+  "question": "Must Tonglu Tongze keep ZTO's customer data secret?",
+  "expect": "decline",
+  "evidence": []
+ },
+ {
+  "qid": "F20",
+  "file": "doc_5589.txt",
+  "question": "What happens to the Comware agreement if International Test Systems goes bankrupt?",
+  "expect": "decline",
+  "evidence": []
+ },
+ {
+  "qid": "F21",
+  "file": "doc_4893.txt",
+  "question": "In which court must GE Capital and Duckwall fight a dispute?",
+  "expect": "decline",
+  "evidence": []
+ }
+]
