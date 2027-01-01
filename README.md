@@ -34,7 +34,7 @@ Build 4 of the PG Diploma in AI-ML and Agentic AI Engineering at IIT Gandhinagar
 | Adwin Justa Manuel | [@AJ913](https://github.com/AJ913) | [Retrieval Owner](docs/contributions/adwin.md) | The passages, the search, the baseline | 2, 6, 10 |
 | Rishabh Kothari | [@Rishabh-Kothari-tech](https://github.com/Rishabh-Kothari-tech) | [Evaluation Owner](docs/contributions/rishabh.md) | The test questions, the scores, the official run | 3, 7, 11 |
 
-**On this page:** [Business architecture](#business-architecture) · [How it works](#how-it-works) · [Where we stand](#where-we-stand) · [Where to find each requirement](#where-to-find-each-requirement) · [Run it](#run-it) · [The chat](#the-chat) · [When a partner changes hands](#when-a-partner-changes-hands) · [Our decisions](#our-decisions) · [What is where](#what-is-where) · [What crosses the line](#what-crosses-the-line) · [What we would not ship yet](#what-we-would-not-ship-yet)
+**On this page:** [Business architecture](#business-architecture) · [How it works](#how-it-works) · [Technical architecture](#technical-architecture) · [Where we stand](#where-we-stand) · [Where to find each requirement](#where-to-find-each-requirement) · [Run it](#run-it) · [The chat](#the-chat) · [When a partner changes hands](#when-a-partner-changes-hands) · [Our decisions](#our-decisions) · [What is where](#what-is-where) · [What crosses the line](#what-crosses-the-line) · [What we would not ship yet](#what-we-would-not-ship-yet)
 
 ## Business architecture
 
@@ -98,6 +98,98 @@ Three ideas carry the design:
 1. **The model never marks its own work.** Plain code looks for every quoted word, in order, in the agreement. If it is not there, the answer does not leave.
 2. **Saying no is a result.** Before it says no, the assistant reads the whole agreement. It says what it read, and offers the closest passage to check. A missed clause costs the desk time. An invented one costs trust.
 3. **One agreement at a time.** The agreement number opens one file, and only that file is searched. The number comes from a register with mistakes in it, so a file is used only when both parties are named in it.
+
+## Technical architecture
+
+The same flow with its real files: what is stored, where personal data is hidden, where the model is called and where quotes are checked.
+
+```mermaid
+flowchart TD
+    subgraph PREP["1 · Prepare the data, run once: python -m src.ingest"]
+        ZIP[("handover/partner_desk_handover.zip<br/>contracts, register, ledger, mails")]
+        ING["src/ingest.py<br/>repair the text,<br/>drop copies and drafts"]
+        REG["src/register_check.py<br/>link each agreement<br/>number to its file"]
+        CLEAN[("data/clean/<br/>doc_*.txt, agreements.json, ingest_report.csv")]
+        ZIP --> ING --> REG --> CLEAN
+    end
+
+    subgraph ASK["2 · Ask a question"]
+        WEB(["web/index.html<br/>agreement number<br/>and question"])
+        APP["app.py<br/>local server, port 8000"]
+        WEB -->|POST /ask| APP
+    end
+
+    subgraph FLOW["3 · Answer it: src/flow.py (LangGraph)&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;"]
+        MASK["MASK · src/mask.py<br/>hide names, e-mails,<br/>bank codes, long numbers"]
+        SEARCH["SEARCH · src/retrieve.py<br/>open one agreement,<br/>cut it into clauses,<br/>rank by keywords (BM25)<br/>and topic words"]
+        JUDGE{"JUDGE<br/>does a passage<br/>settle it?"}
+        MORE["LOOK AGAIN<br/>take all the other passages"]
+        DRAFT["DRAFT<br/>write an answer<br/>and copy 1 to 3 quotes"]
+        CHECK{"CHECK · src/verify.py<br/>is every quote<br/>in the file?"}
+        FIT["SECOND READER<br/>off by default: do the<br/>quotes fit the question?"]
+        YES(["ANSWER<br/>with the proven quotes"])
+        NO(["DECLINE<br/>with the reason"])
+        MASK -->|masked question| SEARCH
+        SEARCH -->|best 10 passages| JUDGE
+        SEARCH -->|no readable file| NO
+        JUDGE -->|not yet| MORE
+        MORE --> JUDGE
+        JUDGE -->|no, all read| NO
+        JUDGE -->|yes| DRAFT
+        DRAFT --> CHECK
+        CHECK -->|no, 1st try| DRAFT
+        CHECK -->|no, 2nd try| NO
+        CHECK -->|yes| YES
+        CHECK -.->|if switched on| FIT
+        FIT -.->|yes| YES
+    end
+
+    subgraph OUT["4 · The only door to the model"]
+        MODEL["src/model.py<br/>ask_model"]
+        LOG["src/llm_log.py<br/>logged_call"]
+        LOGS[("logs/llm_calls.jsonl<br/>everything that was sent")]
+        LLM[["HOSTED MODEL<br/>outside our code"]]
+        MODEL --> LOG
+        LOG --> LOGS
+        LOG <--> LLM
+    end
+
+    THIN["src/thin.py<br/>baseline, no model"]
+    SHOW(["Result on the page<br/>with the clause marked"])
+
+    APP -->|key in .env| MASK
+    APP -->|no key| THIN
+    CLEAN --> SEARCH
+    CLEAN --> THIN
+    JUDGE <-.-> MODEL
+    DRAFT <-.-> MODEL
+    YES --> SHOW
+    NO --> SHOW
+    THIN --> SHOW
+
+    classDef code fill:#e3f1e8,stroke:#2e7d51,color:#123524
+    classDef ai fill:#e6e4fb,stroke:#5b4bc4,color:#1f1a52
+    classDef safe fill:#fff1c9,stroke:#b07d00,color:#4a3500
+    classDef store fill:#e8edf3,stroke:#5a6b7f,color:#1d2833
+    classDef outside fill:#fbdcd6,stroke:#b8402a,color:#571a0e
+    classDef ends fill:#ffffff,stroke:#333333,color:#111111
+    class ING,REG,APP,SEARCH,MORE,THIN,MODEL,LOG code
+    class JUDGE,DRAFT,FIT ai
+    class MASK,CHECK safe
+    class ZIP,CLEAN,LOGS store
+    class LLM outside
+    class WEB,YES,NO,SHOW ends
+    classDef zone fill:#fafafa,stroke:#9aa3ad,color:#111111
+    class PREP,ASK,FLOW,OUT zone
+```
+
+Green is plain code, yellow is a safety step in plain code, purple asks the model, grey is a stored file and red is outside our code. Dotted lines are calls to the model, or the optional second reader.
+
+1. **Prepare.** One command repairs the agreements from the desk's zip and links each agreement number to its file.
+2. **Ask and mask.** `app.py` takes the question, and `mask.py` hides personal data before anything is sent.
+3. **Search.** `retrieve.py` opens one agreement and ranks its clauses by keywords, without a model.
+4. **Judge and draft.** The model reads the best 10 passages, and the rest if none of them settles the question. Then it drafts an answer with quotes.
+5. **Check.** `verify.py` looks for every quoted word, in order, in the agreement. After two failed tries the assistant declines.
 
 ## Where we stand
 
