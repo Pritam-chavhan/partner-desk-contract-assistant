@@ -1,7 +1,5 @@
 # Partner Desk Contract Assistant
 
-**Try it in the browser:** https://partner-desk-one.vercel.app is a chat. Name a contract and ask about one rule. It runs the same flow, marks the clause in the contract, and warns when the second reader disagrees. Our test questions are there too, mistakes included.
-
 **Ask about a partner agreement. Get the clause, word for word, or a plain "I found none".**
 
 A partner agreement renewed itself for another year because someone opened the file 11 days too late. The Partner Desk holds 41 agreements, each drafted by a different law firm, and the answer to "can we leave, and by when?" sits in a different place in every one. This assistant finds it, proves it, and says no when there is nothing to find.
@@ -23,7 +21,20 @@ Decline I read all 12 passages of doc_1035.txt
         and found no clause on this point.
 ```
 
-![The demo page: a question on the left, the clause marked in the agreement on the right](docs/demo.png)
+**Try it in the browser: https://partner-desk-one.vercel.app**
+
+![The chat: a question and its answer on the left, the clause marked in the contract on the right](docs/chat.jpg)
+
+Build 4 of the PG Diploma in AI-ML and Agentic AI Engineering at IIT Gandhinagar, Cohort 2, January 2027.
+
+| Member | GitHub | Role | Built | Decisions | Page |
+|---|---|---|---|---|---|
+| Pritam Chavhan, team lead | [@Pritam-chavhan](https://github.com/Pritam-chavhan) | Flow and Safety Owner | The flow, the quote check, the masking, the chat | 4, 8, 12, 13 | [pritam.md](docs/contributions/pritam.md) |
+| Om Rohamare | [@OmRohamare](https://github.com/OmRohamare) | Data Owner | The clean agreements, the register check | 1, 5, 9 | [om.md](docs/contributions/om.md) |
+| Adwin Justa Manuel | [@AJ913](https://github.com/AJ913) | Retrieval Owner | The passages, the search, the baseline | 2, 6, 10 | [adwin.md](docs/contributions/adwin.md) |
+| Rishabh Kothari | [@Rishabh-Kothari-tech](https://github.com/Rishabh-Kothari-tech) | Evaluation Owner | The test questions, the scores, the official run | 3, 7, 11 | [rishabh.md](docs/contributions/rishabh.md) |
+
+**On this page:** [How it works](#how-it-works) · [Where we stand](#where-we-stand) · [Where to find each requirement](#where-to-find-each-requirement) · [Run it](#run-it) · [The chat](#the-chat) · [When a partner changes hands](#when-a-partner-changes-hands) · [Our decisions](#our-decisions) · [What is where](#what-is-where) · [What crosses the line](#what-crosses-the-line) · [What we would not ship yet](#what-we-would-not-ship-yet)
 
 ## How it works
 
@@ -54,7 +65,7 @@ We ran the desk's sealed test once, on 1 January 2027: 100 questions, 60 with a 
 
 | System | Quotes found in the file<br/>(at least 98%) | Right clause<br/>(at least 36 of 60) | False clause<br/>(at most 6 of 40) | Register errors found<br/>(at least 10 of 14) | Personal data sent<br/>(none) |
 |---|---|---|---|---|---|
-| Thin pipeline | 93 of 98 (95% ± 2), not met | 9 of 60 (15% ± 5), not met | 38 of 40 (95% ± 3), not met | 12, with 3 false alarms | no model used |
+| Thin pipeline | 93 of 98 (95% ± 2), not met | 9 of 60 (15% ± 5), not met | 38 of 40 (95% ± 3), not met | 12, with 3 false alarms, met | no model used |
 | **Final flow** | **64 of 64, met** | **53 of 60 (88% ± 4), met** | **9 of 40 (23% ± 7), not met** | **12, with 3 false alarms, met** | **none in 200 calls, met** |
 
 Compared with the thin pipeline, the flow finds six times as many right clauses and gives a quarter of the false ones. It is still 3 above the limit of 6. We did not change the code and run it again: a test you have already seen is no longer a test.
@@ -66,7 +77,7 @@ Our own test has 28 questions, each on a different agreement. Rishabh and Om lab
 | Thin pipeline, no language model | 3 of 18 | 10 of 10 |
 | Flow | 17 of 18 | 0 of 10 |
 
-Such a good score made us suspicious, because the questions are ours. So we also wrote 21 fresh questions after the search was finished. The thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test was, and there the flow gave 9 false clauses in 40, after none in our own 24.
+Such a good score made us suspicious, because the questions are ours. So we also wrote 21 fresh questions after the search was finished. The thin pipeline found 1 of 15 clauses, and gave a false one 6 times out of 6. The flow found 14 of 15 and gave no false one. One caution: we added the second look after we saw where these clauses sat, so for that one change the fresh set was not unseen. The official test was, and there the flow gave 9 false clauses in 40, after none in our own 24 (18 drafts and 6 fresh ones).
 
 **What we found after the official run.** Our questions were short and pointed. The desk's public samples are broad and take the clause for granted ("What restriction on competing or on dealing in competing products does the agreement place on a party?"). So we wrote 50 practice questions in that style, 36 without a clause, and the same kind of mistake appeared. We then added a second reader, which asks whether the quoted words answer the exact question.
 
@@ -79,15 +90,37 @@ It also kept all 47 right answers on our older questions. **The second reader ha
 
 Each step and its error bar is in [docs/EVAL_LOG.md](docs/EVAL_LOG.md).
 
+## Where to find each requirement
+
+The brief has eight requirements. Each row says what we built and where the proof is.
+
+| | Requirement | What we have | Proof |
+|---|---|---|---|
+| R1 | A clean corpus, by script | 40 of 44 agreement files, rebuilt from the zip with one command | [src/ingest.py](src/ingest.py), [docs/DATA_AUDIT.md](docs/DATA_AUDIT.md) |
+| R2 | The register checked against the agreements | 12 of the 14 wrong rows found, 3 false alarms | [src/register_check.py](src/register_check.py), [results/register_check.csv](results/register_check.csv) |
+| R3 | A thin pipeline: question in, quoted clause out | Keyword search and the best sentence, with no model | [src/thin.py](src/thin.py), [src/retrieve.py](src/retrieve.py) |
+| R4 | Our own golden set, labelled by two members | 28 questions on 28 agreements, 10 without a clause, kappa 0.57 | [golden/](golden/) |
+| R5 | A baseline, then one measured change at a time | Each step with its error bar, and one official run | [docs/EVAL_LOG.md](docs/EVAL_LOG.md), [results/](results/) |
+| R6 | A LangGraph flow that can decline | Two loops with a limit, and three reasons to say no | [src/flow.py](src/flow.py) |
+| R7 | Every quote checked in code | Every quoted word, in order, in the file | [src/verify.py](src/verify.py) |
+| R8 | Personal data masked before any model call | Nothing found in 200 logged calls | [src/mask.py](src/mask.py), [logs/](logs/), [docs/DATA_RULES.md](docs/DATA_RULES.md) |
+
 ## Run it
 
+You need Python 3.12 or newer. The desk's zip is already in `handover/`.
+
 ```bash
+git clone https://github.com/Pritam-chavhan/partner-desk-contract-assistant
+cd partner-desk-contract-assistant
+python3 -m venv .venv && . .venv/bin/activate     # on Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+cp .env.example .env               # then fill in API_KEY and MODEL
+
 python -m src.ingest               # rebuild the clean agreements from the zip
 python -m src.register_check       # list register rows that contradict their agreement
 python app.py                      # the demo page, at http://localhost:8000
 python demo.py                     # the six demo steps in the terminal
-python -m pytest -q                # the tests
+python -m pytest -q                # the 36 tests, no key needed
 ```
 
 Ask your own question:
@@ -96,7 +129,30 @@ Ask your own question:
 python -m src.flow --agreement AGR-4169 --ask "What renewal term follows the first term?"
 ```
 
-The flow needs a key and a model name in `.env` (copy `.env.example`). It works with any service that speaks the OpenAI format; we used `gemini-3.5-flash-lite`. The baseline in `src/thin.py` needs neither.
+`app.py`, `demo.py` and the flow need a key. Any service that speaks the OpenAI format works. We used `gemini-3.5-flash-lite` from Google AI Studio. The ingest, the register check, the baseline and the tests need no key.
+
+Check our numbers again, without a key:
+
+```bash
+sh run_golden.sh                                                        # the baseline on our own questions
+python client/accept.py register --file results/register_check.csv      # the register check
+python client/accept.py check --pred results/final/flow_v1.jsonl        # every official quote is in its file
+python client/accept.py pii --log logs/llm_calls.jsonl                  # no personal data in the 200 calls
+```
+
+Please do not run `run_official.sh` again. Each system gets one official run, and `results/test_runs.log` holds ours.
+
+## The chat
+
+https://partner-desk-one.vercel.app runs the same flow as this repository.
+
+- Name a contract, by company or number, and ask about one rule. It remembers the contract for the next question.
+- It shows the clause in the contract's own words and marks it in the full text beside the chat. Or it says that it found none, and how much it read.
+- It also asks the second reader. If that one disagrees, the answer carries a warning.
+- All 147 questions of our own tests are there with their stored answers, mistakes included. They work even when the model does not.
+- It answers about one contract at a time. It uses a free model with a daily limit, so a visitor can ask 12 questions in five minutes.
+
+The same idea runs on your own computer with `python app.py` ([picture](docs/demo.png)).
 
 ## When a partner changes hands
 
@@ -109,6 +165,26 @@ One page for the Head of the desk: what each side may do when control changes, w
 - **The clauses.** Our own questions hold 13 on control and assignment. With the second reader, the flow gave no false clause in the 8 without one, and found 4 of the 5 clauses. We used some of these questions while we built it, so this is not a sealed result.
 - **The payments.** They are added up in code, and no ledger row goes to the model. The ledger has 5 payments posted twice and 4 reversals, so a plain sum is wrong. A second script gave the same total for all 41 agreement numbers. Dollars and rupees stay apart.
 
+## Our decisions
+
+Each record holds the options, what we tested, what it cost and what would change our mind.
+
+| No. | Question | We chose | Owner |
+|---|---|---|---|
+| [1](docs/decisions/01_files_left_out.md) | Which files stay out? | Four of 44: an empty file, a circular, a copy and an unsigned draft | Om |
+| [2](docs/decisions/02_passages.md) | How do we cut an agreement? | At its clauses, and again after 220 words | Adwin |
+| [3](docs/decisions/03_label_disagreements.md) | What if two labellers disagree? | They read the clause again. The first labels stay on record | Rishabh |
+| [4](docs/decisions/04_masking.md) | What do we hide, and in what order? | E-mails, codes, long numbers, then names | Pritam |
+| [5](docs/decisions/05_real_contradictions.md) | What is a real register error? | Turn both sides into one form first, then compare | Om |
+| [6](docs/decisions/06_search_method.md) | Keyword search, dense search or both? | Keywords, with contract words for 21 topics | Adwin |
+| [7](docs/decisions/07_size_of_change.md) | How big must a gain be? | More than one standard error, or free and useful for a later step | Rishabh |
+| [8](docs/decisions/08_draft_check.md) | What checks a draft? | Plain code, every word in order, two tries | Pritam |
+| [9](docs/decisions/09_trust_in_register.md) | How far do we trust the register? | It points to a file. The agreement is the proof | Om |
+| [10](docs/decisions/10_how_many_passages.md) | How many passages does the model read? | Ten first, then all the rest before a no | Adwin |
+| [11](docs/decisions/11_golden_questions.md) | What makes a fair golden set? | The desk's own words, many agreements, and a third with no clause | Rishabh |
+| [12](docs/decisions/12_when_to_decline.md) | When do we say no? | No file, no clause after reading everything, or no proof | Pritam |
+| [13](docs/decisions/13_fix_after_the_run.md) | A fix found after the official run? | Keep the tested flow. The fix waits, switched off | Pritam |
+
 ## What is where
 
 | Path | What it does | Owner |
@@ -120,7 +196,14 @@ One page for the Head of the desk: what each side may do when control changes, w
 | `src/flow.py`, `src/verify.py`, `src/mask.py` | The flow, the quote check and the masking | Pritam |
 | `app.py`, `web/` | The demo page: ask, and see the clause lit up in the agreement | Pritam |
 | `src/partner_sold.py` | The bonus page: a partner is bought, what now? | Pritam |
+| `src/model.py`, `src/llm_log.py` | The one door to the model, and the log of every call | Pritam |
+| `tests/` | 36 tests. They use made-up data and no key | All |
+| `handover/`, `client/` | The desk's zip, and the desk's own checker | The desk |
+| `results/`, `logs/` | Scores, the official run and the call log | Rishabh |
 | `docs/decisions/` | Thirteen choices: the options, the evidence and the cost | All |
+| `docs/contributions/` | One page for each member: pull requests, a decision, a mistake | All |
+| `docs/EVAL_LOG.md`, `docs/DATA_AUDIT.md`, `docs/DATA_RULES.md` | Every score, every damaged file, and what may leave | Rishabh, Om, Pritam |
+| `ai/` | Our notes on AI use, as the brief asks | All |
 
 ## What crosses the line
 
@@ -135,7 +218,7 @@ graph LR
     L -->|draft answer| X
 ```
 
-Agreement text is public, so it may be sent. Questions are masked first. Names, phone numbers, account numbers and register rows never leave. Every call is logged, and the client's checker reads that log. The full rules are in [docs/DATA_RULES.md](docs/DATA_RULES.md).
+Agreement text is public, so it may be sent. Questions are masked first: names, phone numbers and account numbers are replaced. Register and ledger rows are never sent. Every call is logged, and the client's checker reads that log. The full rules are in [docs/DATA_RULES.md](docs/DATA_RULES.md).
 
 ## What we would not ship yet
 
@@ -148,6 +231,6 @@ Agreement text is public, so it may be sent. Questions are masked first. Names, 
 
 ## Credits
 
-Build 4, PG Diploma in AI-ML and Agentic AI Engineering, IIT Gandhinagar, Cohort 2. By Pritam Chavhan, Om, Adwin and Rishabh.
+By Pritam Chavhan, Om Rohamare, Adwin Justa Manuel and Rishabh Kothari.
 
 Agreement texts: CUAD v1, The Atticus Project, CC BY 4.0, cleaned by our script. Amul is named to make the case concrete. It did not supply this project or its data, and the desk, its people and every business figure are invented for teaching.
