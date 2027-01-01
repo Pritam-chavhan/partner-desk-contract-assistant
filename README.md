@@ -1,6 +1,6 @@
 # Partner Desk Contract Assistant
 
-**See it in the browser:** https://partner-desk-one.vercel.app shows our test questions, the answers our flow gave and the clause marked in each contract, mistakes included.
+**Try it in the browser:** https://partner-desk-one.vercel.app is a chat. Name a contract and ask about one rule. It runs the same flow, marks the clause in the contract, and warns when the second reader disagrees. Our test questions are there too, mistakes included.
 
 **Ask about a partner agreement. Get the clause, word for word, or a plain "I found none".**
 
