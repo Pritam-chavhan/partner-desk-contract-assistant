@@ -2,7 +2,7 @@
 
 Owner: Om.
 
-The register findings come from the script's own checks. Om opens the register, the ledger and the mails to confirm them and add what the script cannot see.
+The findings come from the scripts. Section 3 says how the register check works and what it cannot see.
 
 ## 1. What arrived
 
@@ -40,7 +40,22 @@ The register findings come from the script's own checks. Om opens the register, 
 
 `doc_2200.txt` was marked as cut off at first. It ends at "Page 21 of 21", so the test now reads the last page number and leaves it alone.
 
-## 3. Questions to answer with a number
+## 3. How the register check works, and what it misses
+
+`python -m src.register_check` opens the agreement behind each of the 42 rows and compares four things.
+
+| Field | How we compare it | What it misses |
+|---|---|---|
+| File | The listed file counts only when both parties are named in it. If not, we look for the file that names both | A row whose party name is also wrong may find no file |
+| Date | Both sides become a real date, Excel day numbers too. We take the date in the opening lines, or near the signatures when the opening has none | An agreement with no readable date, such as `doc_9042`. A date such as 11/12/98 is accepted both ways round |
+| Law | "NY" and "State of New York" become one name, taken from the sentence that settles the law | A law we cannot read, or one outside our list of places |
+| Party | At least half of the special words of the name must be in the agreement | A small spelling mistake, or a partner with a very similar name |
+
+It says nothing when it cannot read one side. It does not check the type, the yearly value or the owner, because the agreement does not settle them.
+
+**Result:** 12 of the 14 wrong rows found, with 3 false alarms. The desk's scorer gives totals only, so we do not know which two we miss.
+
+## 4. Questions to answer with a number
 
 - **How many files does the register point to, and how many exist?** 41 numbers. 40 have a readable file, which are 39 different files. AGR-5905 has none, and `doc_1697` has no row.
 - **Which files hold the same agreement twice?** `doc_7080` = `doc_1633`; `doc_6887` is a draft of `doc_3142`. We index the first number of a copy and the signed text of a draft.
@@ -49,6 +64,6 @@ The register findings come from the script's own checks. Om opens the register, 
 - **Lengths after ingest, in words:** shortest 1,147, middle 3,034, longest 7,697.
 - **Text written for a model?** The note at the end of `doc_9042`. The ingest removes it, and both prompts also tell the model to treat passages as data only.
 
-## 4. Source and licence
+## 5. Source and licence
 
 The agreement texts come from CUAD v1, The Atticus Project, March 2021, under CC BY 4.0. The licence asks for credit and a note of changes. The README names the source; our change is the cleaning listed above.

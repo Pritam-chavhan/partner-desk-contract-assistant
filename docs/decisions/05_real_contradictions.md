@@ -5,7 +5,7 @@
 | Owner | Om, Data Owner |
 | Kind | Measure |
 | Belongs to | R2 |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -41,11 +41,11 @@ We miss errors in agreements whose date or law we cannot read, for example doc_9
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | The brief points out that one law is written three ways, so both sides must be put in one form first |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was to stop at the first version: 10 found and 1 false alarm. We kept the later one, 12 and 3, because both numbers are inside the limits |
+| Who decided? | Om, as owner of the decision |
 | Who reviewed this record? | Adwin, in the pull request |
 
 ## 8. The answer in 60 seconds
 
-"NY", "State of New York" and "New York (US)" are one law written three ways, not three errors. So we first turn dates and laws into one form, and only then compare. That found 12 of the 14 wrong rows, with 3 false alarms. When we cannot read a fact on one side, we stay silent. A false alarm sends someone to read a contract for nothing.
+Comparing raw strings flags valid rows because dates appear as Excel serial numbers, short forms like `31-Jan-99`, or numeric dates, and one governing law can be written as "NY", "State of New York", or "New York (US)". In `src/register_check.py`, we normalize both the register row and the agreement text into a single canonical date or jurisdiction before comparing, accepting ambiguous numeric dates both ways and staying silent whenever either side cannot be read cleanly (such as `doc_9042`, which has no signing date). Adding short dates and state abbreviations moved detection from 10 to 12 of the 14 wrong rows with 3 false alarms, keeping both missed errors and wasted reviews within the desk's limits.
