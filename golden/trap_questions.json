@@ -1,0 +1,218 @@
+[
+ {
+  "qid": "T01",
+  "set": "practice",
+  "file": "doc_3244.txt",
+  "question": "What insurance must Detto carry for PivX?",
+  "expect": "decline",
+  "trap": "indemnity",
+  "evidence": []
+ },
+ {
+  "qid": "T02",
+  "set": "practice",
+  "file": "doc_4326.txt",
+  "question": "Can SightLife check Imprimis's books to see whether its commission is right?",
+  "expect": "decline",
+  "trap": "quarterly commission report",
+  "evidence": []
+ },
+ {
+  "qid": "T03",
+  "set": "practice",
+  "file": "doc_5156.txt",
+  "question": "What is the most that iVillage would have to pay Ford's side in damages?",
+  "expect": "decline",
+  "trap": "no indirect damages",
+  "evidence": []
+ },
+ {
+  "qid": "T04",
+  "set": "practice",
+  "file": "doc_8596.txt",
+  "question": "Can Martin Operating get out of the marine transportation agreement without giving a reason?",
+  "expect": "decline",
+  "trap": "leaving after a breach",
+  "evidence": []
+ },
+ {
+  "qid": "T05",
+  "set": "practice",
+  "file": "doc_9132.txt",
+  "question": "By when must the Smaaash franchisor write to stop the franchise renewing for another term?",
+  "expect": "decline",
+  "trap": "term runs until terminated",
+  "evidence": []
+ },
+ {
+  "qid": "T06",
+  "set": "practice",
+  "file": "doc_4468.txt",
+  "question": "Can Centrack hand the hosting agreement over to another company?",
+  "expect": "decline",
+  "trap": "third-party software",
+  "evidence": []
+ },
+ {
+  "qid": "T07",
+  "set": "practice",
+  "file": "doc_5288.txt",
+  "question": "If NETGEAR sells cheaper to someone else, must it give Ingram Micro that price too?",
+  "expect": "decline",
+  "trap": "credit when list prices fall",
+  "evidence": []
+ },
+ {
+  "qid": "T08",
+  "set": "practice",
+  "file": "doc_9525.txt",
+  "question": "What can i3 ICS do if Bravatek is bought by a competitor?",
+  "expect": "decline",
+  "trap": "assignment",
+  "evidence": []
+ },
+ {
+  "qid": "T09",
+  "set": "practice",
+  "file": "doc_8596.txt",
+  "question": "What interest does Midstream Fuel pay on a late invoice?",
+  "expect": "decline",
+  "trap": "invoices due in 30 days",
+  "evidence": []
+ },
+ {
+  "qid": "T10",
+  "set": "practice",
+  "file": "doc_3939.txt",
+  "question": "For how many months does Signature Orthopaedics guarantee its products?",
+  "expect": "decline",
+  "trap": "warranty of no infringement",
+  "evidence": []
+ },
+ {
+  "qid": "T11",
+  "set": "practice",
+  "file": "doc_3939.txt",
+  "question": "May CPM hire people away from Signature Orthopaedics?",
+  "expect": "decline",
+  "trap": "employees in the confidentiality clause",
+  "evidence": []
+ },
+ {
+  "qid": "T12",
+  "set": "practice",
+  "file": "doc_7484.txt",
+  "question": "Can Intersect hire people who work for Hovione?",
+  "expect": "decline",
+  "trap": "employees in the indemnity",
+  "evidence": []
+ },
+ {
+  "qid": "T13",
+  "set": "check",
+  "file": "doc_6836.txt",
+  "question": "How much liability insurance must the Erchonia distributor hold?",
+  "expect": "decline",
+  "trap": "indemnity",
+  "evidence": []
+ },
+ {
+  "qid": "T14",
+  "set": "check",
+  "file": "doc_9042.txt",
+  "question": "May Ultragenyx send an auditor to Cremer?",
+  "expect": "decline",
+  "trap": "batch records",
+  "evidence": []
+ },
+ {
+  "qid": "T15",
+  "set": "check",
+  "file": "doc_7774.txt",
+  "question": "Up to what amount is CNET liable to Cyberian Outpost?",
+  "expect": "decline",
+  "trap": "no indirect damages",
+  "evidence": []
+ },
+ {
+  "qid": "T16",
+  "set": "check",
+  "file": "doc_9563.txt",
+  "question": "Can Envision walk away from the Sierra agreement in the middle of the term, just because it wants to?",
+  "expect": "decline",
+  "trap": "leaving after a breach",
+  "evidence": []
+ },
+ {
+  "qid": "T17",
+  "set": "check",
+  "file": "doc_3322.txt",
+  "question": "Logan's Roadhouse and Southern Racing: does the sponsorship roll over into the next season?",
+  "expect": "decline",
+  "trap": "fixed end date",
+  "evidence": []
+ },
+ {
+  "qid": "T18",
+  "set": "check",
+  "file": "doc_4857.txt",
+  "question": "May Flotek pass its supply agreement on to another company?",
+  "expect": "decline",
+  "trap": "third-party claims",
+  "evidence": []
+ },
+ {
+  "qid": "T19",
+  "set": "check",
+  "file": "doc_4861.txt",
+  "question": "Has Fonterra promised Premier Nutrition its best price?",
+  "expect": "decline",
+  "trap": "price changes",
+  "evidence": []
+ },
+ {
+  "qid": "T20",
+  "set": "check",
+  "file": "doc_5150.txt",
+  "question": "Can iMine end the agreement because SUNWAI has a new owner?",
+  "expect": "decline",
+  "trap": "assignment and insolvency",
+  "evidence": []
+ },
+ {
+  "qid": "T21",
+  "set": "check",
+  "file": "doc_5116.txt",
+  "question": "What does Go Call get if PageMaster pays its share late?",
+  "expect": "decline",
+  "trap": "payment duties",
+  "evidence": []
+ },
+ {
+  "qid": "T22",
+  "set": "check",
+  "file": "doc_3142.txt",
+  "question": "How long must Agape keep Organic Preparations' information secret?",
+  "expect": "decline",
+  "trap": "duty to supply information",
+  "evidence": []
+ },
+ {
+  "qid": "T23",
+  "set": "check",
+  "file": "doc_8527.txt",
+  "question": "What is the highest amount Tripath can owe Uniquest in damages?",
+  "expect": "decline",
+  "trap": "no indirect damages",
+  "evidence": []
+ },
+ {
+  "qid": "T24",
+  "set": "check",
+  "file": "doc_5589.txt",
+  "question": "Can Comware transfer its rights under the CircuiTest agreement?",
+  "expect": "decline",
+  "trap": "resale to third parties",
+  "evidence": []
+ }
+]

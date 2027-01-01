@@ -1,13 +1,13 @@
 # Team plan
 
-**Deadline: Friday 1 January 2027, 12 noon.** The tag `v1-freeze` must be on `main` by then. Live demo: Saturday 2 January (tentative).
+**Freeze: Friday 1 January 2027.** The tag `v1-freeze` must be on `main` by then. Live demo: Saturday 2 January (tentative).
 
 The roles below are a proposal. Swap them if someone prefers another, then update `docs/DECISIONS.md` as well.
 
 | Member | Role | Builds | Decisions |
 |---|---|---|---|
 | Om | Data Owner | `src/ingest.py`, `src/register_check.py`, `docs/DATA_AUDIT.md` (R1, R2) | 1, 5, 9 |
-| Adwin | Retrieval Owner | `src/index.py`, `src/retrieve.py`, `src/thin.py` (R3) | 2, 6, 10 |
+| Adwin | Retrieval Owner | `src/retrieve.py`, `src/thin.py` (R3) | 2, 6, 10 |
 | Rishabh | Evaluation Owner | `golden/golden_set.jsonl`, `docs/EVAL_LOG.md`, the official runs (R4, R5) | 3, 7, 11 |
 | Pritam | Flow and Safety Owner | `src/flow.py`, `src/verify.py`, `src/mask.py`, `docs/DATA_RULES.md` (R6, R7, R8) | 4, 8, 12 |
 
@@ -59,8 +59,8 @@ Keep these names and shapes, and each person can work without waiting for the ot
 | Wed 30 Dec, tonight | Everyone added to the repo, roles agreed, data rules agreed, ingest opens every file |
 | Thu 31 Dec, 2 pm | Clean corpus, `search()`, thin pipeline, golden set labelled, baseline scored, decisions 1 to 4 |
 | Thu 31 Dec, 10 pm | Flow joined, 3 measured changes, register check, decisions 5 to 8, video chapters recorded |
-| Fri 1 Jan, 9 am | Official runs, README table, decisions 9 to 12, video joined |
-| Fri 1 Jan, 11 am | Tag `v1-freeze`. One hour is left as a buffer |
+| Fri 1 Jan | Official runs, README table, decisions 9 to 12, video joined |
+| Fri 1 Jan, evening | Tag `v1-freeze`, after everything is merged |
 
 ## Rules that cost marks if we forget them
 

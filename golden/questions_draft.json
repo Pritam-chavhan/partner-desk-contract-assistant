@@ -1,0 +1,487 @@
+[
+ {
+  "file": "doc_1035.txt",
+  "question": "What insurance must mPhase carry under the Lucent co-branding agreement?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G01",
+  "first": false
+ },
+ {
+  "file": "doc_9042.txt",
+  "question": "Can Cremer or Ultragenyx end the supply agreement without cause, and on how many days notice?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G02",
+  "first": false
+ },
+ {
+  "file": "doc_5150.txt",
+  "question": "Can SUNWAI sell products that compete with iMine?",
+  "expect": "answer",
+  "evidence": [
+   "The Distributor shall not, during the term of this Agreement, directly or indirectly market, sell, distribute, solicit orders within the Territory for any products which are competitive with the iMine Products"
+  ],
+  "qid": "G03",
+  "first": false
+ },
+ {
+  "file": "doc_5589.txt",
+  "question": "What minimum must Comware order each month to keep the International Test Systems agreement alive?",
+  "expect": "answer",
+  "evidence": [
+   "COMWARE must purchase order a minimum of $4,200 worth of Products per month during the Renewal Period"
+  ],
+  "qid": "G04",
+  "first": false
+ },
+ {
+  "file": "doc_4468.txt",
+  "question": "Can Centrack audit i-on under the web site hosting agreement?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G05",
+  "first": false
+ },
+ {
+  "file": "doc_7774.txt",
+  "question": "Do we have a right to audit CNET under the Cyberian Outpost promotion agreement?",
+  "expect": "answer",
+  "evidence": [
+   "Each party will have the right to engage an independent third party to audit the books and records of the other party"
+  ],
+  "qid": "G06",
+  "first": true
+ },
+ {
+  "file": "doc_8292.txt",
+  "question": "What insurance must MP3.com carry under the Tickets.com sponsorship agreement?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G07",
+  "first": true
+ },
+ {
+  "file": "doc_8051.txt",
+  "question": "Which law applies to the ZTO Express road transportation agreement with Tonglu Tongze?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G08",
+  "first": false
+ },
+ {
+  "file": "doc_8596.txt",
+  "question": "May Midstream Fuel audit the books of Martin Operating?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G09",
+  "first": false
+ },
+ {
+  "file": "doc_7484.txt",
+  "question": "What is the most Hovione would owe in one year under the supply agreement?",
+  "expect": "answer",
+  "evidence": [
+   "THE TOTAL LIABILITY PER YEAR OF HOVIONE SHALL BE LIMITED TO THE VALUE OF THE REVENUES COLLECTED IN THE PREVIOUS CONTRACTUAL YEAR"
+  ],
+  "qid": "G10",
+  "first": true
+ },
+ {
+  "file": "doc_7384.txt",
+  "question": "Does the Arkansas Western Pipeline agreement make either side the exclusive partner?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G11",
+  "first": true
+ },
+ {
+  "file": "doc_7140.txt",
+  "question": "What insurance does Vayyar ask of the Walabot reseller?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G12",
+  "first": true
+ },
+ {
+  "file": "doc_2200.txt",
+  "question": "What can we do if Purolator is bought by another company?",
+  "expect": "answer",
+  "evidence": [
+   "In the event of a change in control of a Party, the other Party shall have the right, upon written prior notice, to terminate this Agreement"
+  ],
+  "qid": "G13",
+  "first": false
+ },
+ {
+  "file": "doc_5116.txt",
+  "question": "What insurance does Go Call have to keep under the PageMaster promotion agreement?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G14",
+  "first": false
+ },
+ {
+  "file": "doc_9159.txt",
+  "question": "What vehicle insurance must Bob Stallings Racing carry?",
+  "expect": "answer",
+  "evidence": [
+   "Racing shall obtain and maintain, at Racing's expense, comprehensive automobile liability insurance covering all owned, non-owned and hired vehicles used by Racing in the Business"
+  ],
+  "qid": "G15",
+  "first": false
+ },
+ {
+  "file": "doc_8596.txt",
+  "question": "Martin Operating and Midstream Fuel: is consent needed to assign the marine transportation agreement?",
+  "expect": "answer",
+  "evidence": [
+   "Neither party shall assign this Agreement without the express written consent of the other party"
+  ],
+  "qid": "G16",
+  "first": true
+ },
+ {
+  "file": "doc_9042.txt",
+  "question": "Once the first three years of the Cremer and Ultragenyx agreement are over, what renewal follows?",
+  "expect": "answer",
+  "evidence": [
+   "the Agreement shall be automatically renewed for additional two year periods"
+  ],
+  "qid": "G17",
+  "first": true
+ },
+ {
+  "file": "doc_3244.txt",
+  "question": "Can PivX walk away from the Detto reseller agreement without giving a reason?",
+  "expect": "answer",
+  "evidence": [
+   "PivX may terminate this Agreement for convenience by giving at least thirty (30) days written notice of termination to Detto"
+  ],
+  "qid": "G18",
+  "first": false
+ },
+ {
+  "file": "doc_8527.txt",
+  "question": "Uniquest wants to leave the Tripath agreement without cause. What notice is needed?",
+  "expect": "answer",
+  "evidence": [
+   "Tripath or Distributor may terminate this Agreement for any reason with thirty days written notice"
+  ],
+  "qid": "G19",
+  "first": false
+ },
+ {
+  "file": "doc_3147.txt",
+  "question": "If Premier Nutrition is taken over, can it pass the Stremick Heritage agreement to the new owner?",
+  "expect": "answer",
+  "evidence": [
+   "Premier may assign this Agreement in the event that Premier is sold, merged into or with another entity, or undergoes a \"change in control\""
+  ],
+  "qid": "G20",
+  "first": true
+ },
+ {
+  "file": "doc_3322.txt",
+  "question": "Can Logan's Roadhouse inspect the books of Southern Racing Promotions?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G21",
+  "first": true
+ },
+ {
+  "file": "doc_4468.txt",
+  "question": "i-on hosting for Centrack: how far is i-on liable for damages?",
+  "expect": "answer",
+  "evidence": [
+   "shall be limited to one (1) month's fees and the remaining portion of any prepaid fees"
+  ],
+  "qid": "G22",
+  "first": false
+ },
+ {
+  "file": "doc_5150.txt",
+  "question": "If iMine wants to get out of the SUNWAI agreement for no reason, how many days notice?",
+  "expect": "answer",
+  "evidence": [
+   "This Agreement may be terminated by either party for any reason or no reason, whether or not extended beyond the initial term, by giving the other party written notice ninety (90) days in advance"
+  ],
+  "qid": "G23",
+  "first": false
+ },
+ {
+  "file": "doc_8527.txt",
+  "question": "By when must we write to stop the Tripath and Uniquest distributor agreement rolling over?",
+  "expect": "answer",
+  "evidence": [
+   "unless either party provides written notification of its intention not to renew this Agreement at least one month prior to the expiration of the initial or any renewal terms"
+  ],
+  "qid": "G24",
+  "first": false
+ },
+ {
+  "file": "doc_4893.txt",
+  "question": "GE Capital and Duckwall: can either party walk away from the agency agreement, and on what notice?",
+  "expect": "answer",
+  "evidence": [
+   "either party may terminate this Agreement at any time upon"
+  ],
+  "qid": "G25",
+  "first": true
+ },
+ {
+  "file": "doc_9159.txt",
+  "question": "Can GAINSCO assign the Bob Stallings Racing sponsorship to someone else?",
+  "expect": "answer",
+  "evidence": [
+   "Neither party shall assign any of its rights or obligations hereunder without the prior written consent of the other party"
+  ],
+  "qid": "G26",
+  "first": false
+ },
+ {
+  "file": "doc_1633.txt",
+  "question": "Which territory does the Snotarator distributor get as exclusive?",
+  "expect": "answer",
+  "evidence": [
+   "The Company hereby appoints and grants Distributor the exclusive right to sell the products of the Company",
+   "The distribution right shall be limited to all countries and all of their territories and possessions within the continent known as South America"
+  ],
+  "qid": "G27",
+  "first": false
+ },
+ {
+  "file": "doc_1035.txt",
+  "question": "The mPhase and Lucent co-branding deal ends soon. Can we keep it for another year, and who has to agree?",
+  "expect": "answer",
+  "evidence": [
+   "mPhase shall have the right to annually renew this agreement for a period of one year upon each annual expiration with the written consent of Lucent"
+  ],
+  "qid": "G28",
+  "first": false
+ },
+ {
+  "file": "doc_5589.txt",
+  "question": "What happens to the Comware agreement if International Test Systems is bought by a rival?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G29",
+  "first": false
+ },
+ {
+  "file": "doc_4861.txt",
+  "question": "How much notice stops the renewal of the Premier Nutrition and Fonterra supply agreement?",
+  "expect": "answer",
+  "evidence": [
+   "unless one Party notifies the other of its intention not to renew, no less than 12 months prior to the expiration of the then-current term"
+  ],
+  "qid": "G30",
+  "first": true
+ },
+ {
+  "file": "doc_9563.txt",
+  "question": "Envision and Sierra: does the agreement renew by itself, and what notice stops it?",
+  "expect": "answer",
+  "evidence": [
+   "automatic annual renewals thereafter provided either party does not provide sixty (60) days notice of termination prior to the renewal date"
+  ],
+  "qid": "G31",
+  "first": false
+ },
+ {
+  "file": "doc_7774.txt",
+  "question": "What insurance must Cyberian Outpost carry under the CNET agreement?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G32",
+  "first": false
+ },
+ {
+  "file": "doc_4857.txt",
+  "question": "Which law governs the Flotek supply agreement with Florida Chemical?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G33",
+  "first": true
+ },
+ {
+  "file": "doc_4326.txt",
+  "question": "SightLife and Imprimis: may either side just end it, no reason given?",
+  "expect": "answer",
+  "evidence": [
+   "Either party shall have the right to terminate this Agreement at any time for any reason"
+  ],
+  "qid": "G34",
+  "first": false
+ },
+ {
+  "file": "doc_1707.txt",
+  "question": "How often can 2TheMart check the books of i-Escrow?",
+  "expect": "answer",
+  "evidence": [
+   "Once every twelve (12) months, 2TheMart through a CPA may inspect and audit such records to verify reports"
+  ],
+  "qid": "G35",
+  "first": false
+ },
+ {
+  "file": "doc_4684.txt",
+  "question": "Is there a cap on what PC Quote pays in damages under the co-branding agreement?",
+  "expect": "answer",
+  "evidence": [
+   "SHALL BE LIMITED TO GENERAL MONEY DAMAGES IN AN AMOUNT NOT TO EXCEED THE TOTAL CHARGES PAID BY ABW FOR THE SERVICES DURING THE MOST RECENT TWELVE (12) MONTHS"
+  ],
+  "qid": "G36",
+  "first": false
+ },
+ {
+  "file": "doc_5288.txt",
+  "question": "NETGEAR is raising its list prices. How early must it tell Ingram Micro?",
+  "expect": "answer",
+  "evidence": [
+   "NETGEAR will provide Distributor with written notice thirty days in advance of the effective date of any price"
+  ],
+  "qid": "G37",
+  "first": true
+ },
+ {
+  "file": "doc_4186.txt",
+  "question": "Can Invasix hire people who just left the manufacturing contractor?",
+  "expect": "answer",
+  "evidence": [
+   "will not be allowed to employ employees of the other party, directly or indirectly, for one (1) year"
+  ],
+  "qid": "G38",
+  "first": true
+ },
+ {
+  "file": "doc_1633.txt",
+  "question": "Snotarator units arrived defective. How long are we covered?",
+  "expect": "answer",
+  "evidence": [
+   "for a period of ninety (90) days from the date of delivery"
+  ],
+  "qid": "G39",
+  "first": true
+ },
+ {
+  "file": "doc_9132.txt",
+  "question": "Can the Smaaash franchisee dispute who owns the trademarks?",
+  "expect": "answer",
+  "evidence": [
+   "Franchisee shall not challenge, directly or indirectly, Franchisor's interest in, or the validity of, any Franchisor Property"
+  ],
+  "qid": "G40",
+  "first": true
+ },
+ {
+  "file": "doc_8527.txt",
+  "question": "Tripath wala agreement bina reason ke band kar sakte hain kya? kitne din ka notice?",
+  "expect": "answer",
+  "evidence": [
+   "Tripath or Distributor may terminate this Agreement for any reason with thirty days written notice"
+  ],
+  "qid": "G41",
+  "first": true
+ },
+ {
+  "file": "doc_5589.txt",
+  "question": "Who owns the patents in the CircuiTest products?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G42",
+  "first": true
+ },
+ {
+  "file": "doc_9159.txt",
+  "question": "Does GAINSCO get the first right to sponsor Bob Stallings Racing again next season?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G43",
+  "first": true
+ },
+ {
+  "file": "doc_5150.txt",
+  "question": "iMine and SUNWAI fall out. Where is the fight settled, court or somewhere else?",
+  "expect": "answer",
+  "evidence": [
+   "settled by final binding arbitration in Hamilton County, Indiana"
+  ],
+  "qid": "G44",
+  "first": true
+ },
+ {
+  "file": "doc_4468.txt",
+  "question": "Can Centrack hire the staff of i-on?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G45",
+  "first": true
+ },
+ {
+  "file": "doc_3244.txt",
+  "question": "Detto ne PivX ko late payment kiya toh kitna extra charge lagega?",
+  "expect": "answer",
+  "evidence": [
+   "late charge on outstanding amounts due equal to one and one-half percent (1.50%) per month"
+  ],
+  "qid": "G46",
+  "first": true
+ },
+ {
+  "file": "doc_8051.txt",
+  "question": "Has Tonglu Tongze promised ZTO its lowest price?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G47",
+  "first": true
+ },
+ {
+  "file": "doc_2200.txt",
+  "question": "What does Dynamex have to pay if its deliveries keep failing month after month?",
+  "expect": "answer",
+  "evidence": [
+   "more than three (3) Monthly Performance Failures, then the defaulting Party shall pay a penalty"
+  ],
+  "qid": "G48",
+  "first": true
+ },
+ {
+  "file": "doc_6836.txt",
+  "question": "Who owns the patents in the Erchonia products, them or InnerScope?",
+  "expect": "answer",
+  "evidence": [
+   "patents and other intellectual property rights in the Products are and shall at all times remain vested in Erchonia"
+  ],
+  "qid": "G49",
+  "first": true
+ },
+ {
+  "file": "doc_5116.txt",
+  "question": "What share of the airtime renewals goes to Go Call?",
+  "expect": "answer",
+  "evidence": [
+   "5% of all airtime renewal revenue for each pager redeemed"
+  ],
+  "qid": "G50",
+  "first": true
+ },
+ {
+  "file": "doc_5156.txt",
+  "question": "Who keeps the content made for the iVillage and Ford bridge site?",
+  "expect": "answer",
+  "evidence": [
+   "iVillage assigns to FMC all right, title and interest in and to the content, design and intellectual property"
+  ],
+  "qid": "G51",
+  "first": true
+ },
+ {
+  "file": "doc_1035.txt",
+  "question": "How many units must mPhase buy from Lucent each year?",
+  "expect": "decline",
+  "evidence": [],
+  "qid": "G52",
+  "first": true
+ }
+]
