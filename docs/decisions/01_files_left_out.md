@@ -5,7 +5,7 @@
 | Owner | Om, Data Owner |
 | Kind | Settle |
 | Belongs to | R1, link A |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -41,11 +41,11 @@ The agreement behind doc_3984 cannot be answered at all, so we decline. If the d
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | The brief says that nobody repairs a file by hand, so the rule had to be in code |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was to remove the four files by hand. It is quicker once, but nobody can repeat it or check it |
+| Who decided? | Om, as owner of the decision |
 | Who reviewed this record? | Adwin, in the pull request |
 
 ## 8. The answer in 60 seconds
 
-We kept 40 of 44 files. The rule is in code, not in our heads: skip empty files, skip anything that says it is not an agreement, and when two files share more than 90 percent of their wording, keep the signed one. The risk was real. One file was an unsigned draft, and quoting it would have meant quoting a paper nobody agreed to. The cost is one agreement we cannot answer at all, because its file arrived empty. We say so instead of guessing.
+Out of 44 agreement text files, we kept 40 and left 4 out: 1 empty file (`doc_3984`), 1 office circular (`doc_6592`), 1 exact copy (`doc_7080` of `doc_1633`), and 1 unsigned draft (`doc_6887` of `doc_3142`), plus system files. All filtering runs in `src/ingest.py` rather than by hand, and every skip is recorded in `ingest_report.csv`. The script skips empty files and short notes that state they are not agreements, and when two files share over 90% of their six-word runs it drops the draft or duplicate so only the signed agreement is indexed. That prevents quoting an unsigned draft or sending staff details from a circular, while declining cleanly on the empty file instead of guessing.

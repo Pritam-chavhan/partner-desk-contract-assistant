@@ -1,5 +1,12 @@
-# First version of the data part
+# AI use: data
 
-- **Who and what:** an AI assistant, used for the team on 30 and 31 December 2026. Om owns this part.
-- **Got:** first version of the ingest, the register check, their tests, the audit and the draft of decisions 1, 5 and 9.
-- **Shown to it:** The contract texts were read, and the staff circular among them (doc_6592), because it sat in the contracts folder. Register rows, ledger rows, mails and test questions were not shown. Column names of the register were.
+Om owns this part and answers for it. An AI assistant helped with first drafts, 30 December to 1 January.
+
+| | |
+|---|---|
+| **First draft with AI** | Ingest, register check, tests, data audit, decisions 1, 5 and 9, contribution page |
+| **Changed after testing** | It marked `doc_2200` as cut off, although the file is complete, so the rule now reads the last page number. Reading more date forms took the register check from 10 to 12 errors found |
+| **How it was checked** | The tests, and the desk’s own scorer: 12 of 14 errors, 3 false alarms |
+| **What it was shown** | Contract texts, and the staff circular `doc_6592`, which sat in the contracts folder. Column names of the register, but no rows, mails or test questions |
+
+Om rewrote the 60-second answer in decision(s) 1 5 9 in their own words.
