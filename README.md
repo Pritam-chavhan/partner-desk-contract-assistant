@@ -172,14 +172,14 @@ flowchart TD
     classDef safe fill:#fff1c9,stroke:#b07d00,color:#4a3500
     classDef store fill:#e8edf3,stroke:#5a6b7f,color:#1d2833
     classDef outside fill:#fbdcd6,stroke:#b8402a,color:#571a0e
-    classDef ends fill:#ffffff,stroke:#333333,color:#111111
+    classDef ends fill:transparent,stroke:#8b949e,stroke-width:2px
     class ING,REG,APP,SEARCH,MORE,THIN,MODEL,LOG code
     class JUDGE,DRAFT,FIT ai
     class MASK,CHECK safe
     class ZIP,CLEAN,LOGS store
     class LLM outside
     class WEB,YES,NO,SHOW ends
-    classDef zone fill:#fafafa,stroke:#9aa3ad,color:#111111
+    classDef zone fill:transparent,stroke:#8b949e
     class PREP,ASK,FLOW,OUT zone
 ```
 
