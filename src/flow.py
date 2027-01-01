@@ -45,6 +45,16 @@ join or correct them. Then answer in one or two plain sentences, using only thos
 Reply with JSON only: {{"answer": "...", "quotes": ["..."]}}"""
 
 
+FIT = f"""You are the second reader. Someone chose quotes from a contract to answer a question.
+{DATA_NOTE}
+Decide whether the quotes answer the exact question. The words in the quotes must themselves state the
+rule that is asked about. If they state a different rule on a neighbouring subject, or you have to assume
+something they do not say, the answer is no. A rule that says no, or that sets a limit, is still an answer.
+Example: "Goods are delivered within 10 days" does not answer "Who pays for delivery?".
+Reply with JSON only: {{"asked": "the rule the question needs", "stated": "the rule the quotes give",
+"answers": true or false}}"""
+
+
 class State(TypedDict, total=False):
     question: str            # as the desk wrote it; never sent to a model
     agreement_id: str
@@ -57,17 +67,20 @@ class State(TypedDict, total=False):
     missing: list            # quotes that failed the check
     unsure: bool             # the judge's reply could not be read
     tries: int
+    fits: bool               # version 2: the second reader accepts the quotes
     route: str               # "answer" or "decline"
     answer: str
     citations: list
 
 
-def build_flow(search, read_file, names=(), ask=ask_model, known_words=None, cut_off=lambda file: False):
+def build_flow(search, read_file, names=(), ask=ask_model, known_words=None, cut_off=lambda file: False,
+               second_reader=False):
     """Join the steps into a graph.
 
     search(question, agreement_id) -> (file name, every passage, best first)   Retrieval Owner
     read_file(file name)           -> full text of the clean agreement         Data Owner
     cut_off(file name)             -> True when that file stops before its end  Data Owner
+    second_reader                  -> version 2: ask whether the quotes answer the exact question
     """
 
     def mask_step(s):
@@ -102,6 +115,12 @@ def build_flow(search, read_file, names=(), ask=ask_model, known_words=None, cut
         found, missing = check_quotes(quotes, read_file(s["file"]))
         return {"missing": missing, "citations": [{"file": s["file"], "quote": q} for q in found]}
 
+    def fit_step(s):
+        text = f"Question: {s['safe_question']}\n\nQuotes:\n- " + "\n- ".join(c["quote"] for c in s["citations"])
+        if read_json(ask("second_reader", FIT, text)).get("answers") is True:
+            return {"fits": True}
+        return {"fits": False, "tries": 0, "missing": []}      # start afresh if there is more to read
+
     def answer_step(s):
         return {"route": "answer", "answer": str(s["draft"].get("answer") or "See the quoted clause.")}
 
@@ -113,6 +132,9 @@ def build_flow(search, read_file, names=(), ask=ask_model, known_words=None, cut
         elif cut_off(s["file"]):
             why = (f"I found no clause on this point, but our file {s['file']} stops before its end. "
                    "Please check the full agreement.")
+        elif s.get("fits") is False:
+            why = (f"I read all {s['seen']} passages of {s['file']}. The closest clause is about something else, "
+                   "so I found none on this point.")
         else:
             why = f"I read all {s['seen']} passages of {s['file']} and found no clause on this point."
         return {"route": "decline", "answer": why, "citations": []}
@@ -124,12 +146,17 @@ def build_flow(search, read_file, names=(), ask=ask_model, known_words=None, cut
 
     def after_check(s):
         if s["citations"] and not s["missing"]:
-            return "answer"
+            return "fit" if second_reader else "answer"
         return "draft" if s["tries"] < MAX_TRIES else "decline"
+
+    def after_fit(s):
+        if s["fits"]:
+            return "answer"
+        return "look_again" if s["waiting"] else "decline"
 
     graph = StateGraph(State)
     for name, step in [("mask", mask_step), ("search", search_step), ("judge", judge_step), ("look_again", look_again_step),
-                       ("draft", draft_step), ("check", check_step),
+                       ("draft", draft_step), ("check", check_step), ("fit", fit_step),
                        ("answer", answer_step), ("decline", decline_step)]:
         graph.add_node(f"{name}_step", step)
     graph.add_edge(START, "mask_step")
@@ -141,7 +168,9 @@ def build_flow(search, read_file, names=(), ask=ask_model, known_words=None, cut
     graph.add_edge("look_again_step", "judge_step")
     graph.add_edge("draft_step", "check_step")
     graph.add_conditional_edges("check_step", after_check,
-                                {"answer": "answer_step", "draft": "draft_step", "decline": "decline_step"})
+                                {"answer": "answer_step", "fit": "fit_step", "draft": "draft_step", "decline": "decline_step"})
+    graph.add_conditional_edges("fit_step", after_fit,
+                                {"answer": "answer_step", "look_again": "look_again_step", "decline": "decline_step"})
     graph.add_edge("answer_step", END)
     graph.add_edge("decline_step", END)
     return graph.compile()
@@ -152,13 +181,14 @@ def prompt(s):
     return f"Question: {s['safe_question']}\n\nPassages:\n{numbered}"
 
 
-def ready_flow():
+def ready_flow(second_reader=False):
     """The flow as we use it, joined to the clean agreements."""
     from src.ingest import is_cut_off, read_file
     from src.retrieve import search
 
     return build_flow(search, read_file, names_from_handover(HANDOVER),
-                      known_words=words_of_agreements(), cut_off=is_cut_off)
+                      known_words=words_of_agreements(), cut_off=is_cut_off,
+                      second_reader=second_reader)
 
 
 def answer_question(flow, qid, question, agreement_id=""):
@@ -176,11 +206,12 @@ def main():
     p.add_argument("--out", help="where to write the answers")
     p.add_argument("--ask", help="one question")
     p.add_argument("--agreement", default="", help="agreement number for --ask")
+    p.add_argument("--second-reader", action="store_true", help="version 2: check that the quotes fit the question")
     a = p.parse_args()
     if not a.ask and not (a.questions and a.out):
         p.error("give --ask, or both --questions and --out")
 
-    flow = ready_flow()
+    flow = ready_flow(a.second_reader)
     if a.ask:
         print(json.dumps(answer_question(flow, "ASK", a.ask, a.agreement), indent=2, ensure_ascii=False))
         return

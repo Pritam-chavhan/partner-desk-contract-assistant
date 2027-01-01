@@ -1,13 +1,7 @@
-TEMPLATE: delete this line when you fill this file.
-
 # Feedback log
 
-The rubric's fifth criterion reads how you used earlier feedback. List the feedback you received on Build 3, word for word, and show where Build 4 acts on it. After your Build 4 presentation, add the feedback you receive there within an hour, before memory softens it.
+The rubric's fifth criterion reads how we used earlier feedback. After the Build 4 presentation, we add what we hear within an hour, word for word.
 
-| # | Feedback, word for word | Source and day | What we did about it in Build 4 | Commit hashes | Owner |
-|---|---|---|---|---|---|
-| B3-F1 | | | | | |
-| B3-F2 | | | | | |
-| B4-F1 | | | | | |
+**Build 3.** The Build 3 log has no written feedback in it, so there is nothing we can quote here.
 
-An item counts when a commit shows it. The owner of each entry should be able to explain it without notes.
+**Build 4.** We present on Saturday 2 January. Each comment then gets its own line here: the words, who said them, what we changed, the commit and the owner.

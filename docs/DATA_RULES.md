@@ -1,6 +1,6 @@
 # Data rules: what may leave our code
 
-Owner: Pritam (Flow and Safety Owner). **Status: draft. The team agrees this file before the first model call.**
+Owner: Pritam (Flow and Safety Owner). **Status: in use since 30 December 2026.**
 
 Counsel's rule: names, phone numbers and bank details of the desk's people and its partners' people do not go to any outside model.
 

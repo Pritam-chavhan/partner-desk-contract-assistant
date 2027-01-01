@@ -5,7 +5,7 @@
 | Owner | Pritam, Flow and Safety Owner |
 | Kind | Measure |
 | Belongs to | R7, link D |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -44,9 +44,9 @@ A few good answers are declined. The second try has not earned its place yet. We
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | It was in the first version of the flow (see `ai/`), and our tests kept it |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was the 80% match that the scorer uses. A changed number could pass it |
+| Who decided? | Pritam, as owner of the decision |
 | Who reviewed this record? | Om, in the pull request |
 
 ## 8. The answer in 60 seconds

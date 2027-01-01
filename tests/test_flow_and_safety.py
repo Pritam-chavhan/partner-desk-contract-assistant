@@ -14,7 +14,7 @@ FAKE = "the agreement renews itself every year unless one side ends it"
 YES = {"settles": True, "passages": [1]}
 
 
-def run(replies, passages=(CONTRACT,), file="doc_5288.txt", question="Does AGR-4169 renew?"):
+def run(replies, passages=(CONTRACT,), file="doc_5288.txt", question="Does AGR-4169 renew?", second_reader=False):
     """Run the flow with scripted model replies. Returns the end state and what was sent."""
     replies, sent = iter(replies), []
 
@@ -22,7 +22,8 @@ def run(replies, passages=(CONTRACT,), file="doc_5288.txt", question="Does AGR-4
         sent.append((purpose, content))
         return json.dumps(next(replies))
 
-    flow = build_flow(lambda q, a: (file, list(passages)), lambda f: CONTRACT, ["Asha Rao"], ask)
+    flow = build_flow(lambda q, a: (file, list(passages)), lambda f: CONTRACT, ["Asha Rao"], ask,
+                      second_reader=second_reader)
     return flow.invoke({"question": question, "agreement_id": "AGR-4169"}), sent
 
 
@@ -98,3 +99,29 @@ def test_a_name_nobody_told_us_about_is_hidden():
 def test_the_model_never_sees_the_name():
     _, sent = run([{"settles": False}], question="Asha Rao asks: does AGR-4169 renew?")
     assert "Asha" not in sent[0][1] and "[PERSON]" in sent[0][1]
+
+
+YES = {"settles": True, "passages": [1]}
+DRAFTED = {"answer": "Yearly.", "quotes": [GOOD]}
+
+
+def test_the_second_reader_is_off_in_version_one():
+    end, sent = run([YES, DRAFTED])
+    assert end["route"] == "answer" and [purpose for purpose, _ in sent] == ["judge", "draft"]
+
+
+def test_a_real_quote_that_misses_the_question_is_declined():
+    end, sent = run([YES, DRAFTED, {"answers": False}], question="What insurance does AGR-4169 ask for?", second_reader=True)
+    assert end["route"] == "decline" and end["citations"] == [] and "about something else" in end["answer"]
+    assert GOOD in sent[2][1]
+
+
+def test_after_a_refusal_it_still_reads_the_rest():
+    pages = [CONTRACT] + [f"passage {n}" for n in range(2, 13)]
+    end, _ = run([YES, DRAFTED, {"answers": False}, YES, DRAFTED, {"answers": True}], passages=pages, second_reader=True)
+    assert end["route"] == "answer"
+
+
+def test_a_second_reader_that_gives_no_clear_yes_means_no():
+    end, _ = run([YES, DRAFTED, {}], second_reader=True)
+    assert end["route"] == "decline"
