@@ -1,0 +1,17 @@
+agreement_id,field,register_value,contract_value,evidence
+AGR-5905,file,doc_8983.txt,,no such file in the pack
+AGR-9805,law,Malaysia,england,governing law clause
+AGR-9075,file,doc_3617.txt,doc_9159.txt,"both parties are named in this file, not in the listed one"
+AGR-8446,law,Israel,new york,governing law clause
+AGR-8142,file,doc_9159.txt,doc_3617.txt,"both parties are named in this file, not in the listed one"
+AGR-3022,date,1999-12-03,1999-03-12,"date at the start of the agreement, or at its signature"
+AGR-4789,date,"July 7, 1998",1998-01-07,"date at the start of the agreement, or at its signature"
+AGR-4789,party,Ingram Micro,name is not in the agreement,doc_8527.txt
+AGR-9881,law,India (Mumbai),new york,governing law clause
+AGR-5407,date,28-Apr-17,2017-12-31,"date at the start of the agreement, or at its signature"
+AGR-5305,date,1999-06-12,1999-06-21,"date at the start of the agreement, or at its signature"
+AGR-6768,date,2019-11-15,2019-11-25,"date at the start of the agreement, or at its signature"
+AGR-3169,date,"September 28, 2019",2018-09-28,"date at the start of the agreement, or at its signature"
+AGR-5619,date,2018-10-01,2017-07-01,"date at the start of the agreement, or at its signature"
+AGR-3503,law,Quebec,ontario,governing law clause
+AGR-5407,date,28-Apr-17,2017-12-31,"date at the start of the agreement, or at its signature"

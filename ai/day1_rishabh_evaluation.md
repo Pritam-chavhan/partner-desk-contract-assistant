@@ -1,5 +1,12 @@
-# First version of the evaluation part
+# AI use: evaluation
 
-- **Who and what:** an AI assistant, used for the team on 30 and 31 December 2026. Rishabh owns this part.
-- **Got:** first version of 73 draft questions with expected answers (52 for labelling, 21 fresh ones), the labelling tool, the scoring script, proposed final labels for the seven settled questions, and the draft of decisions 3, 7 and 11.
-- **Shown to it:** The frozen test was not opened. The expected answers are the assistant's own reading and are not labels.
+Rishabh owns this part and answers for it. An AI assistant helped with first drafts, 30 December to 1 January.
+
+| | |
+|---|---|
+| **First draft with AI** | Draft questions, labelling page, scoring script, suggested final labels for seven questions, decisions 3, 7 and 11, contribution page |
+| **Changed after testing** | The first 36 questions were too easy, so 16 harder ones and 21 fresh ones were added |
+| **How it was checked** | Rishabh and Om labelled 28 questions themselves, each alone. The drafts were not used as labels. The desk’s scorer gave every score |
+| **What it was shown** | Contract texts and the six sample questions. The sealed test was never opened |
+
+Rishabh rewrote the 60-second answer in decision(s) 3 7 11 in their own words.
