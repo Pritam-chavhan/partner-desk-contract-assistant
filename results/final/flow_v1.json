@@ -1,0 +1,21 @@
+{
+  "name": "flow_v1",
+  "commit": "fb09352",
+  "when": "2027-01-01 02:40 IST",
+  "n": 100,
+  "with_clause": 60,
+  "without_clause": 40,
+  "answered": 64,
+  "grounded": 64,
+  "right_clause": 53,
+  "wrong_clause": 2,
+  "wrongly_declined": 5,
+  "correct_decline": 31,
+  "false_clause": 9,
+  "terms": {
+    "Answers whose every quote is in the cited file": true,
+    "Right clause, where the agreement has one": true,
+    "False clause, where the agreement has none": false
+  },
+  "all_terms_pass": false
+}

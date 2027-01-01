@@ -5,7 +5,7 @@
 | Owner | Rishabh, Evaluation Owner |
 | Kind | Settle |
 | Belongs to | R4, link E |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -45,11 +45,11 @@ It takes time from two people. If a question stays unclear after reading, it is 
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
-| Who reviewed this record? | Om, in the pull request |
+| Whose idea was the option we chose? | The kit asks for it: label alone, then settle by reading together |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was to drop the six questions. In all six a real clause had been missed, so they were our most useful ones |
+| Who decided? | Rishabh, as owner of the decision |
+| Who reviewed this record? | Om in the first pull request, Pritam in the last one |
 
 ## 8. The answer in 60 seconds
 
-Two of us label every question alone. When we disagree, we do not vote and we do not drop the question. We open the agreement together, find the words, and write down why. The first labels stay as they were, so our kappa is honest. Dropping the hard questions would have been quicker, but those are exactly the ones the desk will ask.
+Two of us have labelled every question alone. When we disagree on a question, we do not vote and we do not drop the question. We open the agreement together, find the words, and write down why. The first labels stay as they were, so our kappa is honest. Dropping the hard questions would have been quicker, but those are exactly the ones the desk will ask.

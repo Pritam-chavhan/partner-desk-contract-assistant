@@ -14,6 +14,21 @@ Owner: Rishabh. One row per run on the golden set, written on the day of the run
 
 The flow answered all 52 draft questions on 30 December. Its answers to the 28 labelled ones were scored once the labels were in. The code did not change in between.
 
+## The official run on the desk's sealed test, 1 January 2027
+
+One run for each system, on commit fb09352. 100 questions: 60 with a clause and 40 without.
+
+| System | Quotes found (at least 98%) | Right clause (at least 60%) | False clause (at most 15%) |
+|---|---|---|---|
+| thin | 93 of 98 (95% ± 2), not met | 9 of 60 (15% ± 5), not met | 38 of 40 (95% ± 3), not met |
+| flow_v1 | 64 of 64 (100%), met | 53 of 60 (88% ± 4), met | **9 of 40 (23% ± 7), not met** |
+
+Register: 12 of 14 errors, 3 false alarms, met. Personal data: none found in 200 logged calls, met.
+
+The flow also gave a different clause twice, and declined 5 times although a clause exists.
+
+**What this tells us.** Right clauses came close to our own score (94% ± 5 on the golden set). False clauses did not: 0 of 24 on our questions, 9 of 40 here. That gap is too large for luck, so our no-clause questions did not match the desk’s. The sealed test reports totals only, so we do not know which questions failed. We did not tune the code and run it again. What we tried afterwards, on new questions of our own, is in decision 12.
+
 ## Before the labels: the trials of 30 December
 
 A trial on 30 December, on the draft questions before anyone labelled them, scored with `client/accept.py`. The questions and the search words were written together, so these numbers flatter us. Six questions without a clause are few: zero of 6 does not prove that it never happens. The flow used `gemini-3.5-flash-lite`.
@@ -65,4 +80,7 @@ If the test had been sound, one standard error on 94 percent of 50 questions wou
 
 | System | Commit | Right clause (of 60) | False clause (of 40) | Quotes found | Terms passed |
 |---|---|---|---|---|---|
-| | | | | | |
+| thin | fb09352 | 9 (15% ± 5) | 38 (95% ± 3) | 93 of 98 | 0 of 3 |
+| flow_v1 | fb09352 | 53 (88% ± 4) | 9 (23% ± 7) | 64 of 64 | 2 of 3 |
+
+One run each, on 1 January 2027. `results/test_runs.log` holds the same two lines. What we learned from them is under "The official run" above.

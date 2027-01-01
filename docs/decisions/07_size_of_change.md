@@ -5,7 +5,7 @@
 | Owner | Rishabh, Evaluation Owner |
 | Kind | Measure |
 | Belongs to | R5, link E |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -63,11 +63,11 @@ We may keep a small lucky gain now and then. With 100 questions of our own we wo
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
-| Who reviewed this record? | Om, in the pull request |
+| Whose idea was the option we chose? | The class of 22 December and the scorer, which prints one standard error beside each rate |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was two standard errors. On a set of our size it would hide real gains |
+| Who decided? | Rishabh, as owner of the decision |
+| Who reviewed this record? | Om in the first pull request, Pritam in the last one |
 
 ## 8. The answer in 60 seconds
 
-We keep a change if it moves a score by more than one standard error. On 34 questions that is about 8 points. The topic words gave 29 points, so that is real. The clause cutting gave zero on the final score, so I do not call it an improvement there. The last vendor claimed 94 percent on 50 questions it had tuned on. We did not want to be that vendor.
+We have kept a change if it moves a score by more than one standard error. On 34 questions that is about 8 points. The topic words gave 29 points, so that is real. The clause cutting gave zero on the final score, so I do not call it an improvement there. The last vendor claimed 94 percent on 50 questions it had tuned on. We did not want to be that vendor.
