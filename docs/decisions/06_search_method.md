@@ -5,7 +5,7 @@
 | Owner | Adwin, Retrieval Owner |
 | Kind | Measure |
 | Belongs to | R3, link C |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -62,9 +62,9 @@ The topic list and the draft questions were written together, so the gain on the
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | BM25 came from the class mail of 19 December. The topic words were in the first version of the code (see `ai/`) |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was keyword and dense search joined with RRF. On fresh questions it found 11 of 15, the same as keywords alone |
+| Who decided? | Adwin, as owner of the decision |
 | Who reviewed this record? | Rishabh, in the pull request |
 
 ## 8. The answer in 60 seconds

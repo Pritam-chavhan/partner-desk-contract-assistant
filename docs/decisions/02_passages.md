@@ -5,7 +5,7 @@
 | Owner | Adwin, Retrieval Owner |
 | Kind | Settle |
 | Belongs to | R3, link C |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -51,9 +51,9 @@ The gain is in search only. The baseline's right-clause score did not move (11 o
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | The brief names both ways to cut. We tried each on our own questions |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was a fixed cut every 150 words. It put 22 of 34 clauses in the first six, against 27 |
+| Who decided? | Adwin, as owner of the decision |
 | Who reviewed this record? | Rishabh, in the pull request |
 
 ## 8. The answer in 60 seconds
