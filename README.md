@@ -34,7 +34,47 @@ Build 4 of the PG Diploma in AI-ML and Agentic AI Engineering at IIT Gandhinagar
 | Adwin Justa Manuel | [@AJ913](https://github.com/AJ913) | [Retrieval Owner](docs/contributions/adwin.md) | The passages, the search, the baseline | 2, 6, 10 |
 | Rishabh Kothari | [@Rishabh-Kothari-tech](https://github.com/Rishabh-Kothari-tech) | [Evaluation Owner](docs/contributions/rishabh.md) | The test questions, the scores, the official run | 3, 7, 11 |
 
-**On this page:** [How it works](#how-it-works) · [Where we stand](#where-we-stand) · [Where to find each requirement](#where-to-find-each-requirement) · [Run it](#run-it) · [The chat](#the-chat) · [When a partner changes hands](#when-a-partner-changes-hands) · [Our decisions](#our-decisions) · [What is where](#what-is-where) · [What crosses the line](#what-crosses-the-line) · [What we would not ship yet](#what-we-would-not-ship-yet)
+**On this page:** [Business architecture](#business-architecture) · [How it works](#how-it-works) · [Where we stand](#where-we-stand) · [Where to find each requirement](#where-to-find-each-requirement) · [Run it](#run-it) · [The chat](#the-chat) · [When a partner changes hands](#when-a-partner-changes-hands) · [Our decisions](#our-decisions) · [What is where](#what-is-where) · [What crosses the line](#what-crosses-the-line) · [What we would not ship yet](#what-we-would-not-ship-yet)
+
+## Business architecture
+
+The green steps are done by the assistant. People do the rest.
+
+```mermaid
+flowchart TD
+    A([Business Manager identifies a contract-related requirement])
+    B[Submit request to Partner Desk]
+    C[Desk Analyst identifies the relevant agreement]
+    D[Desk Analyst asks the assistant about that agreement]
+    P[Assistant hides personal data and searches the agreement]
+    E{Did it find a clause and prove the quote?}
+    Q[Assistant shows the clause, word for word]
+    R[Assistant says it found none and how much it read]
+    S[Desk Analyst checks the result in the agreement]
+    T{Is the point clear?}
+    F[Record the relevant terms and any notice deadline, or that no clause was found]
+    G[Escalate to Legal Counsel]
+    H[Legal Counsel reviews and provides guidance]
+    I[Prepare findings for management]
+    J[Manager evaluates the options, such as renewal or exit]
+    K{Is a business decision approved?}
+    L[Proceed with the approved action]
+    M[Request further review or clarification]
+    N([Record decision and update business records])
+
+    A --> B --> C --> D --> P --> E
+    E -->|Yes| Q --> S
+    E -->|No| R --> S
+    S --> T
+    T -->|Yes| F --> I
+    T -->|No or unclear| G --> H --> I
+    I --> J --> K
+    K -->|Yes| L --> N
+    K -->|No| M --> D
+
+    classDef assistant fill:#d9f2e3,stroke:#2e7d51,color:#123524
+    class P,E,Q,R assistant
+```
 
 ## How it works
 
