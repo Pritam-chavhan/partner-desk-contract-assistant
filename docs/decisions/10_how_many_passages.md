@@ -5,7 +5,7 @@
 | Owner | Adwin, Retrieval Owner |
 | Kind | Argue |
 | Belongs to | R3, link C |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -55,9 +55,9 @@ A decline costs one more call and more tokens. It would not work for a 300-page 
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | Our fresh questions. Four of their 15 clauses were outside the first ten passages |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was to send the whole agreement every time. It costs more tokens on every question |
+| Who decided? | Adwin, as owner of the decision |
 | Who reviewed this record? | Rishabh, in the pull request |
 
 ## 8. The answer in 60 seconds
