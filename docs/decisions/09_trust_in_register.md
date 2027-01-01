@@ -5,7 +5,7 @@
 | Owner | Om, Data Owner |
 | Kind | Argue |
 | Belongs to | R2, link B |
-| Status | open |
+| Status | decided |
 
 ## 1. Why it matters to the desk
 
@@ -41,11 +41,11 @@ A row where the party name is also wrong may find no file and be declined. That 
 
 | | Member |
 |---|---|
-| Whose idea was the option we chose? | To add on the decision call |
-| Who argued for another option, and which one? | To add on the decision call |
-| Who decided? | To add on the decision call |
+| Whose idea was the option we chose? | The brief: where the two differ, the agreement wins |
+| Who argued for another option, and which one? | Nobody in the team argued for another one. The strongest alternative was to ignore the register and search every agreement for the two names. Two agreements of one partner could then be mixed up |
+| Who decided? | Om, as owner of the decision |
 | Who reviewed this record? | Adwin, in the pull request |
 
 ## 8. The answer in 60 seconds
 
-The register is a pointer, not proof. It was typed by hand and some rows are wrong. So we use the file it names only if both parties really appear in that file. If they do not, we look for the file that fits. That moved two rows to the right agreement. One number points to a file that does not exist, and there we decline. Trust it blindly, and you get a perfect quote from the wrong partner's contract.
+Because the register was typed by hand and the agreement always takes precedence, we treat the listed file reference as a pointer rather than proof. In `src/register_check.py`, `match_files()` checks the opening and signature sections of the listed file and trusts it only when both named parties actually appear there. When they do not, it falls back to searching the cleaned agreements by party names, which redirected two mispointed rows (`AGR-8142` and `AGR-9075`) to their actual contracts. When no file fits—such as `AGR-5905`, whose file does not exist in the pack—the assistant declines rather than returning a confident quote from another partner's agreement.
