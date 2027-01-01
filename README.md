@@ -27,12 +27,12 @@ Decline I read all 12 passages of doc_1035.txt
 
 Build 4 of the PG Diploma in AI-ML and Agentic AI Engineering at IIT Gandhinagar, Cohort 2, January 2027.
 
-| Member | GitHub | Role | Built | Decisions | Page |
-|---|---|---|---|---|---|
-| Pritam Chavhan, team lead | [@Pritam-chavhan](https://github.com/Pritam-chavhan) | Flow and Safety Owner | The flow, the quote check, the masking, the chat | 4, 8, 12, 13 | [pritam.md](docs/contributions/pritam.md) |
-| Om Rohamare | [@OmRohamare](https://github.com/OmRohamare) | Data Owner | The clean agreements, the register check | 1, 5, 9 | [om.md](docs/contributions/om.md) |
-| Adwin Justa Manuel | [@AJ913](https://github.com/AJ913) | Retrieval Owner | The passages, the search, the baseline | 2, 6, 10 | [adwin.md](docs/contributions/adwin.md) |
-| Rishabh Kothari | [@Rishabh-Kothari-tech](https://github.com/Rishabh-Kothari-tech) | Evaluation Owner | The test questions, the scores, the official run | 3, 7, 11 | [rishabh.md](docs/contributions/rishabh.md) |
+| Member | GitHub | Role and own page | Built | Decisions |
+|---|---|---|---|---|
+| Pritam Chavhan, team lead | [@Pritam-chavhan](https://github.com/Pritam-chavhan) | [Flow and Safety Owner](docs/contributions/pritam.md) | The flow, the quote check, the masking, the chat | 4, 8, 12, 13 |
+| Om Rohamare | [@OmRohamare](https://github.com/OmRohamare) | [Data Owner](docs/contributions/om.md) | The clean agreements, the register check | 1, 5, 9 |
+| Adwin Justa Manuel | [@AJ913](https://github.com/AJ913) | [Retrieval Owner](docs/contributions/adwin.md) | The passages, the search, the baseline | 2, 6, 10 |
+| Rishabh Kothari | [@Rishabh-Kothari-tech](https://github.com/Rishabh-Kothari-tech) | [Evaluation Owner](docs/contributions/rishabh.md) | The test questions, the scores, the official run | 3, 7, 11 |
 
 **On this page:** [How it works](#how-it-works) · [Where we stand](#where-we-stand) · [Where to find each requirement](#where-to-find-each-requirement) · [Run it](#run-it) · [The chat](#the-chat) · [When a partner changes hands](#when-a-partner-changes-hands) · [Our decisions](#our-decisions) · [What is where](#what-is-where) · [What crosses the line](#what-crosses-the-line) · [What we would not ship yet](#what-we-would-not-ship-yet)
 
