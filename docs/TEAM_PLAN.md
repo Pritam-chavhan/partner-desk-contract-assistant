@@ -58,13 +58,13 @@ Keep these names and shapes, and each person can work without waiting for the ot
 |---|---|
 | Wed 30 Dec, tonight | Everyone added to the repo, roles agreed, data rules agreed, ingest opens every file |
 | Thu 31 Dec, 2 pm | Clean corpus, `search()`, thin pipeline, golden set labelled, baseline scored, decisions 1 to 4 |
-| Thu 31 Dec, 10 pm | Flow joined, 3 measured changes, register check, decisions 5 to 8, video chapters recorded |
-| Fri 1 Jan | Official runs, README table, decisions 9 to 12, video joined |
+| Thu 31 Dec, 10 pm | Flow joined, 3 measured changes, register check, decisions 5 to 8 |
+| Fri 1 Jan | Official runs, README table, decisions 9 to 12, demo video |
 | Fri 1 Jan, evening | Tag `v1-freeze`, after everything is merged |
 
 ## Rules that cost marks if we forget them
 
-- Commit from your **own** GitHub account. Marks come from your own commits, reviews and video chapter.
+- Commit from your **own** GitHub account. Marks come from your own commits, reviews and answers.
 - Every change is a pull request, and a **teammate** merges it. Nobody merges their own.
 - Write decision records yourself, on the day. The course says an AI assistant does not write them.
 - Never paste into an AI chat: keys, the register, the ledger, the mails, or the 100 test questions. Agreement text is fine.
