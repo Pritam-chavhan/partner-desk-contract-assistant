@@ -1,6 +1,6 @@
 # How we used AI
 
-AI use is open in this build. We used an assistant for first drafts of code, tests, questions and documents. The first labels, the official run and the reviews are our own. Each member has one short page here with what was drafted with AI, what changed after testing, and how it was checked.
+AI use is open in this build. We used an assistant for first drafts of code, tests, questions and documents. The first labels, the official run and the reviews are our own. The 3 to 4 minute demo video in `video/` was made with an AI video tool, as the course asked, from our own demo. Each member has one short page here with what was drafted with AI, what changed after testing, and how it was checked.
 
 ## The kit's rules for this folder
 

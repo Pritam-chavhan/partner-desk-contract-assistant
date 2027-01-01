@@ -1,13 +1,13 @@
 # Who did what
 
-Marks are individual. Each member's marks rest on that member's own commits, reviews, answers and chapter in the video. This file is the map that points to that evidence; the evidence itself is the git history.
+Marks are individual. Each member's marks rest on that member's own commits, reviews and answers. This file is the map that points to that evidence; the evidence itself is the git history.
 
 ## Rules every member follows
 
 1. Commit under your own GitHub account, with the name and email of that account.
 2. Every change lands through a pull request reviewed by a named teammate. Nobody merges their own pull request.
 3. Work done in a pair carries a `Co-authored-by:` line in the commit message for the second person.
-4. Every member has a chapter in the video and explains their own part in it.
+4. The team hands in one demo video of 3 to 4 minutes, made with an AI tool, in `video/`. Every member presents their own part to the panel.
 5. Any member may be asked about any part of the project, so read every pull request your team merges and every decision record in `docs/decisions/`.
 
 ## Roles
