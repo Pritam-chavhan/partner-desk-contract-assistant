@@ -19,3 +19,7 @@ One file per chat. Name it `dayN_member_topic.md`, for example `day1_member2_chu
 - Questions of `client/frozen_test.jsonl`.
 
 The agreement texts are public filings, so pasting a clause to ask what it means is fine.
+
+## One slip, recorded
+
+On 2 January 2027, after the official run, a text search run by the AI assistant while it checked our slides printed six lines of `client/frozen_test.jsonl`. Nothing from them was used: the official run had already happened on 1 January, and no code, result or document was changed because of them.
